@@ -1,140 +1,146 @@
-/* ==========================================================================
-   tokens_diseno.js — Motor de tokens semánticos v2.0 (WCAG 2.1 AA en vivo)
-   Inyecta <style id="nor-t3-live"> siempre como último hijo de <head>
-   mediante MutationObserver para que el Inspector controle TODA la página.
-   ========================================================================== */
+/* Generado por Studio Web v2.0 — Nicolás O. Robledo */
 (function () {
   "use strict";
-
-  const ROLE_TO_CSS = {
-    bg: "--t3-bg",
-    band: "--t3-band",
-    card: "--t3-card",
-    cardAlt: "--t3-card-alt",
-    cardDark: "--t3-card-dark",
-    cardDarkFg: "--t3-card-dark-fg",
-    border: "--t3-border",
-    heading: "--t3-heading",
-    text: "--t3-text",
-    muted: "--t3-muted",
-    accent: "--t3-accent",
-    accentFg: "--t3-accent-fg",
-    signal: "--t3-signal",
-    stateBg: "--t3-state-bg",
-    stateFg: "--t3-state-fg"
-  };
-
+  const ROLE_TO_CSS = { bg: "--t3-bg", band: "--t3-band", card: "--t3-card", cardAlt: "--t3-card-alt", cardDark: "--t3-card-dark", cardDarkFg: "--t3-card-dark-fg", border: "--t3-border", heading: "--t3-heading", text: "--t3-text", muted: "--t3-muted", accent: "--t3-accent", accentFg: "--t3-accent-fg", signal: "--t3-signal", stateBg: "--t3-state-bg", stateFg: "--t3-state-fg" };
   window.NOR_TOKENS_DEFAULT = {
-    global: {
-      bg: "#FFFFFF",
-      band: "#F5F4F0",
-      card: "#FFFFFF",
-      cardAlt: "#F2F1EC",
-      cardDark: "#101E18",
-      cardDarkFg: "#FCFBFA",
-      border: "#DCDAD3",
-      heading: "#101E18",
-      text: "#1F3D30",
-      muted: "#5A635E",
-      accent: "#2C5A46",
-      accentFg: "#FFFFFF",
-      signal: "#F96401",
-      stateBg: "#FAF9F6",
-      stateFg: "#101E18"
+  "global": {
+    "bg": "#FFFFFF",
+    "band": "#F5F4F0",
+    "card": "#FFFFFF",
+    "cardAlt": "#F2F1EC",
+    "cardDark": "#101E18",
+    "cardDarkFg": "#FCFBFA",
+    "border": "#DCDAD3",
+    "heading": "#101E18",
+    "text": "#1F3D30",
+    "muted": "#5A635E",
+    "accent": "#2C5A46",
+    "accentFg": "#FFFFFF",
+    "signal": "#F96401",
+    "stateBg": "#FAF9F6",
+    "stateFg": "#101E18"
+  },
+  "sections": {
+    "inicio": {},
+    "trabajo": {
+      "bg": "#FAF9F6",
+      "card": "#FFFFFF",
+      "heading": "#101E18",
+      "signal": "#F96401"
     },
-    sections: {
-      inicio: {},
-      trabajo: {
-        bg: "#FAF9F6",
-        card: "#FFFFFF",
-        heading: "#101E18",
-        signal: "#F96401"
-      },
-      servicios: {
-        bg: "#FAF9F6",
-        card: "#FFFFFF",
-        heading: "#101E18",
-        signal: "#F96401"
-      },
-      info: {
-        bg: "#101E18",
-        band: "#172922",
-        card: "#172922",
-        cardAlt: "#1E332B",
-        cardDark: "#0B1511",
-        cardDarkFg: "#FCFBFA",
-        border: "#2A3E35",
-        heading: "#F96401",
-        text: "#F96401",
-        muted: "#E27D3B",
-        accent: "#FCFBFA",
-        accentFg: "#101E18",
-        signal: "#6EE7A8",
-        stateBg: "#FCFBFA",
-        stateFg: "#101E18"
+    "servicios": {
+      "bg": "#FAF9F6",
+      "card": "#FFFFFF",
+      "heading": "#101E18",
+      "signal": "#F96401"
+    },
+    "info": {
+      "bg": "#101E18",
+      "band": "#172922",
+      "card": "#172922",
+      "cardAlt": "#1E332B",
+      "cardDark": "#0B1511",
+      "cardDarkFg": "#FCFBFA",
+      "border": "#2A3E35",
+      "heading": "#F96401",
+      "text": "#F96401",
+      "muted": "#E27D3B",
+      "accent": "#FCFBFA",
+      "accentFg": "#101E18",
+      "signal": "#6EE7A8",
+      "stateBg": "#FCFBFA",
+      "stateFg": "#101E18"
+    }
+  },
+  "photo": {
+    "mode": "color",
+    "contrast": 1.03
+  },
+  "typo": {
+    "bodySize": 16,
+    "radius": 0
+  },
+  "audio": {
+    "volume": 1
+  },
+  "motion": {
+    "speed": 1.05,
+    "dockZoom": 1.14
+  },
+  "overrides": {
+    "qp-label": {
+      "mobile": {
+        "textAlign": "left"
       }
     },
-    photo: {
-      mode: "color",
-      contrast: 1.03
-    },
-    typo: {
-      bodySize: 16,
-      radius: 0
-    },
-    audio: {
-      volume: 1.0
-    },
-    motion: {
-      speed: 1.05,
-      dockZoom: 1.14
-    },
-    overrides: {}
-  };
-
-  function deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-
-  function buildVarsCss(map) {
-    const out = [];
-    Object.keys(ROLE_TO_CSS).forEach(function (key) {
-      if (map && typeof map[key] === "string" && map[key].trim()) {
-        out.push("  " + ROLE_TO_CSS[key] + ": " + map[key].trim() + ";");
+    "info-bio-main": {
+      "mobile": {
+        "fontSize": "17px",
+        "color": "#F96401"
       }
-    });
-    return out.join("\n");
+    },
+    "info-work-row": {
+      "mobile": {
+        "color": "#F96401"
+      }
+    },
+    "info-services-link": {
+      "mobile": {
+        "color": "#F96401"
+      }
+    },
+    "srv-headline": {
+      "mobile": {
+        "fontSize": "20px"
+      }
+    },
+    "srv-sub": {
+      "mobile": {
+        "fontSize": "12px"
+      }
+    },
+    "srv-card-0": {
+      "mobile": {
+        "bg": "#101E18",
+        "color": "#F96401"
+      }
+    },
+    "srv-card-desc-0": {
+      "mobile": {
+        "color": "#FFFFFF",
+        "fontSize": "15px"
+      }
+    },
+    "srv-card-title-0": {
+      "mobile": {
+        "color": "#F96401"
+      }
+    },
+    "srv-card-2": {
+      "mobile": {
+        "color": "#FFFFFF",
+        "bg": "#101E18"
+      }
+    },
+    "srv-card-desc-2": {
+      "mobile": {
+        "color": "#FFFFFF"
+      }
+    },
+    "srv-card-title-2": {
+      "mobile": {
+        "color": "#F96401"
+      }
+    }
   }
-
+};
+  function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+  function buildVarsCss(map) { const out = []; Object.keys(ROLE_TO_CSS).forEach(function (k) { if (map && typeof map[k] === "string" && map[k].trim()) out.push("  " + ROLE_TO_CSS[k] + ": " + map[k].trim() + ";"); }); return out.join("\n"); }
   let styleEl = null;
   let headObserver = null;
-
-  function ensureLastInHead() {
-    if (!document.head) return;
-    if (!styleEl) {
-      styleEl = document.getElementById("nor-t3-live");
-      if (!styleEl) {
-        styleEl = document.createElement("style");
-        styleEl.id = "nor-t3-live";
-      }
-    }
-    if (document.head.lastElementChild !== styleEl) {
-      document.head.appendChild(styleEl);
-    }
-  }
-
-  function initObserver() {
-    if (headObserver || !document.head || typeof MutationObserver === "undefined") return;
-    headObserver = new MutationObserver(function () {
-      if (styleEl && document.head.lastElementChild !== styleEl) {
-        document.head.appendChild(styleEl);
-      }
-    });
-    headObserver.observe(document.head, { childList: true });
-  }
-
+  function ensureLastInHead() { if (!document.head) return; if (!styleEl) { styleEl = document.getElementById("nor-t3-live"); if (!styleEl) { styleEl = document.createElement("style"); styleEl.id = "nor-t3-live"; } } if (document.head.lastElementChild !== styleEl) document.head.appendChild(styleEl); }
+  function initObserver() { if (headObserver || !document.head || typeof MutationObserver === "undefined") return; headObserver = new MutationObserver(function () { if (styleEl && document.head.lastElementChild !== styleEl) document.head.appendChild(styleEl); }); headObserver.observe(document.head, { childList: true }); }
   window.NOR_TOKENS = deepClone(window.NOR_TOKENS_DEFAULT);
-
   window.NOR_applyTokens = function (tokensObj) {
     const base = deepClone(window.NOR_TOKENS_DEFAULT);
     const t = tokensObj && typeof tokensObj === "object" ? tokensObj : base;
@@ -246,12 +252,5 @@
       window.AudioEngine.setVolume(audio.volume);
     }
   };
-
-  if (document.head) {
-    window.NOR_applyTokens(window.NOR_TOKENS);
-  } else {
-    document.addEventListener("DOMContentLoaded", function () {
-      window.NOR_applyTokens(window.NOR_TOKENS);
-    }, { once: true });
-  }
+  if (document.head) { window.NOR_applyTokens(window.NOR_TOKENS); } else { document.addEventListener("DOMContentLoaded", function () { window.NOR_applyTokens(window.NOR_TOKENS); }, { once: true }); }
 })();
