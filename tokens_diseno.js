@@ -185,7 +185,7 @@
     lines.push("body[data-photo-mode=\"hover-color\"] .dock-item.is-focus img.nor-photo, body[data-photo-mode=\"hover-color\"] .work-card:hover img.nor-photo { filter: grayscale(0%) contrast(1.02); }");
     lines.push("body[data-photo-mode=\"color\"] img.nor-photo { filter: grayscale(0%) contrast(var(--t3-photo-contrast)); }");
 
-    function buildOverrideDecls(obj) {
+    function buildOverrideDecls(obj, includeOffset) {
       const d = [];
       if (!obj || typeof obj !== "object") return "";
       if (typeof obj.color === "string" && obj.color.trim()) d.push("  color: " + obj.color.trim() + " !important;");
@@ -197,17 +197,29 @@
       if (typeof obj.marginBottom === "string" && obj.marginBottom.trim()) d.push("  margin-bottom: " + obj.marginBottom.trim() + " !important;");
       if (obj.order !== undefined && obj.order !== null && obj.order !== "") d.push("  order: " + Number(obj.order) + " !important;");
       if (typeof obj.maxHeight === "string" && obj.maxHeight.trim()) d.push("  max-height: " + obj.maxHeight.trim() + " !important;");
+      if (includeOffset && (obj.offsetX !== undefined || obj.offsetY !== undefined)) {
+        const ox = Number(obj.offsetX) || 0;
+        const oy = Number(obj.offsetY) || 0;
+        if (ox !== 0 || oy !== 0) d.push("  transform: translate3d(" + ox + "px, " + oy + "px, 0) !important;");
+      }
       return d.join("\n");
     }
     Object.keys(overrides).forEach(function (id) {
       if (!/^[a-zA-Z0-9_-]+$/.test(id)) return;
       const ov = overrides[id];
-      const baseCss = buildOverrideDecls(ov);
+      const baseCss = buildOverrideDecls(ov, false);
       if (baseCss) {
         lines.push("[data-design-id=\"" + id + "\"] {\n" + baseCss + "\n}");
       }
+      if (ov && (ov.offsetX !== undefined || ov.offsetY !== undefined)) {
+        const ox = Number(ov.offsetX) || 0;
+        const oy = Number(ov.offsetY) || 0;
+        if (ox !== 0 || oy !== 0) {
+          lines.push("@media (min-width: 641px) {\n  [data-design-id=\"" + id + "\"] {\n    transform: translate3d(" + ox + "px, " + oy + "px, 0) !important;\n  }\n}");
+        }
+      }
       if (ov && ov.mobile && typeof ov.mobile === "object") {
-        const mobCss = buildOverrideDecls(ov.mobile);
+        const mobCss = buildOverrideDecls(ov.mobile, true);
         if (mobCss) {
           lines.push("@media (max-width: 640px) {\n  [data-design-id=\"" + id + "\"] {\n" + mobCss + "\n  }\n}");
         }
