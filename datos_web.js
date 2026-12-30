@@ -24,12 +24,14 @@
     },
 
     quickPitch: {
-      label: "EN 30 SEGUNDOS:",
+      label: "En 30 segundos",
+      anchorStat: "+7 medios · 31 obras",
+      workLinkLabel: "Ver todo mi trabajo →",
       tabs: [
         {
           id: "resuelvo",
           num: "01",
-          label: "QUÉ RESUELVO",
+          label: "Qué resuelvo",
           text: "Diseño e implemento planes de comunicación para estudios de arquitectura: ordeno el archivo de obra y preparo el material para web, prensa, gráfica y redes, alineado a la práctica y los objetivos de cada estudio.",
           ctaLabel: "Ver cómo trabajamos →",
           ctaTarget: "servicios"
@@ -37,7 +39,7 @@
         {
           id: "publique",
           num: "02",
-          label: "QUÉ PUBLIQUÉ",
+          label: "Qué publiqué",
           text: "Dirección de comunicación, archivo y colaboración en prensa para Ariel Jacubovich Oficina de Arquitectura en +7 medios especializados (PLOT, Domus, ArchDaily, Metalocus, Arquine).",
           ctaLabel: "Explorar casos →",
           ctaTarget: "trabajo"
@@ -45,7 +47,7 @@
         {
           id: "empezamos",
           num: "03",
-          label: "CÓMO EMPEZAMOS",
+          label: "Cómo empezamos",
           text: "Comenzamos con una charla para entender la práctica del estudio y reconocer el estado actual del archivo. A partir de ahí propongo un plan de comunicación concreto que responda tanto a sus necesidades operativas como a sus objetivos comerciales o teóricos.",
           ctaLabel: "Completar consulta breve →",
           ctaTarget: "servicios-form"
@@ -62,41 +64,42 @@
 
     info: {
       bioMain: "Más de cuatro años en comunicación y producción: de coordinar equipos técnicos y congresos (+1.000 personas) a llevar la comunicación, el archivo y la prensa de AJOA (+7 medios: PLOT, Domus, ArchDaily, Metalocus). Hoy trabajo con estudios de manera independiente y dirijo POSMODERNECES.",
+      workLead: "Podés ver casos y publicaciones en",
+      workLinkLabel: "Trabajo",
       servicesLinkLabel: "Ver servicios →"
     },
 
     servicios: {
-      kicker: "SERVICIOS PARA ESTUDIOS DE ARQUITECTURA",
-      headline: "Un solo archivo de obra para ordenar web, prensa, gráfica y redes.",
+      headline: "Que las personas conecten con tu práctica.",
       sub: "Cada plan parte de la práctica del estudio y sus objetivos comerciales o teóricos. Sin prometer publicaciones ajenas: preparo el material con rigor canónico y sostengo los canales (web, Instagram, prensa) de manera ordenada y adaptada.",
       items: [
         {
-          kicker: "01 · UN PROYECTO",
           title: "Piloto",
           desc: "Un solo proyecto traducido a kit de prensa para enviar a diferentes medios + carpeta lista para web personal (fotografías, memoria, dibujos, créditos).",
           refLabel: "Ver referencia de prensa y catálogo →",
-          refPieceId: 1
+          refPieceId: 1,
+          formNeed: "Piloto (1 obra)"
         },
         {
-          kicker: "02 · FUNDACIONES",
           title: "Pilotes",
           desc: "Para estudios con varios proyectos sin un plan de comunicación claro. Audito y normalizamos el archivo por etapas acordadas + alineamiento de web, representación gráfica e Instagram adaptados a los objetivos.",
           refLabel: "Ver referencia de gráfica y archivo →",
-          refPieceId: 2
+          refPieceId: 2,
+          formNeed: "Pilotes (ordenar archivo)"
         },
         {
-          kicker: "03 · SEGUIMIENTO",
           title: "Continuidad",
           desc: "Definidas las bases de la comunicación: acompañamiento mensual para que el estudio mantenga su constancia. Piezas para Instagram, gestión de envíos a prensa, actualizaciones web y reporte periódico.",
           refLabel: "",
-          refPieceId: null
+          refPieceId: null,
+          formNeed: "Continuidad mensual"
         },
         {
-          kicker: "04 · WEB A MEDIDA",
           title: "Sitio",
           desc: "Diseño y publicación del sitio web del estudio según cómo prefieran trabajarlo: que puedas subir obras vos mismo, que lo editemos juntos con alguien de tu equipo, o delegármelo por completo. Dominio y propiedad siempre a nombre del estudio.",
           refLabel: "Ver web editorial en vivo →",
-          refPieceId: 3
+          refPieceId: 3,
+          formNeed: "Sitio web"
         }
       ],
       process: [
@@ -138,6 +141,31 @@
       },
       infoBridgeLabel: "Quién está detrás →"
     },
+
+    dockExtras: [
+      {
+        id: "extra-plot",
+        targetPieceId: 1,
+        code: "D1",
+        shortTitle: "Pliego PLOT #86",
+        ratio: "ratio-low",
+        svgVariant: "stone",
+        isMaqueta: true,
+        line1: "Pliego PLOT #86",
+        line2: "PRENSA IMPRESA · AJOA"
+      },
+      {
+        id: "extra-archivo",
+        targetPieceId: 2,
+        code: "D2",
+        shortTitle: "Sistema de Archivo · 31 obras",
+        ratio: "ratio-portrait",
+        svgVariant: "light",
+        isMaqueta: true,
+        line1: "Sistema de Archivo",
+        line2: "31 OBRAS · AJOA V4"
+      }
+    ],
 
     pieces: [
       {
@@ -230,7 +258,7 @@
       {
         id: 4,
         code: "04",
-        inDock: false,
+        inDock: true,
         group: "caso",
         title: "Taller Ciclo Inicial · UNSAM",
         shortTitle: "Taller Ciclo Inicial UNSAM",
@@ -261,7 +289,7 @@
       {
         id: 5,
         code: "A",
-        inDock: false,
+        inDock: true,
         group: "investigacion",
         title: "Plan Cerdà y borde costero (Barcelona)",
         shortTitle: "Barcelona · Plan Cerdà",
@@ -289,7 +317,7 @@
       {
         id: 6,
         code: "B",
-        inDock: false,
+        inDock: true,
         group: "investigacion",
         title: "Proyectos de Taller · Arquitectura UNSAM",
         shortTitle: "Proyectos UNSAM",
