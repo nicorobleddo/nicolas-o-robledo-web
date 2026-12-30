@@ -847,7 +847,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      margin-bottom: 52px;
+      margin-bottom: 56px;
       align-items: stretch;
     }
     .srv-card {
@@ -942,39 +942,6 @@
     }
     .srv-ref-btn:hover { color: var(--t3-heading); border-bottom-color: var(--t3-heading); }
     .srv-card.is-featured .srv-ref-btn:hover { color: var(--t3-card-dark-fg); border-bottom-color: var(--t3-card-dark-fg); }
-
-    /* EPISODIOS 01-03: secuencia horizontal limpia sin caja cerrada */
-    .srv-process {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-      margin-bottom: 64px;
-    }
-    .srv-step {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border-top: 1px solid var(--t3-border);
-      padding-top: 18px;
-    }
-    .srv-step-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--t3-signal);
-      letter-spacing: 0.04em;
-    }
-    .srv-step strong {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      letter-spacing: -0.02em;
-      color: var(--t3-heading);
-    }
-    .srv-step p {
-      font-size: 0.9375rem;
-      line-height: 1.5;
-      color: var(--t3-muted);
-    }
 
     /* Banda polar oscura de ancho completo heredando paleta INFO */
     .srv-polar-band {
@@ -1434,7 +1401,6 @@
       .work-grid, .inv-grid { grid-template-columns: 1fr; gap: 24px; }
       .srv-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .srv-card.is-wide { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
-      .srv-process { grid-template-columns: 1fr; gap: 22px; }
       .srv-inputs-row { grid-template-columns: 1fr; }
       .info-grid { grid-template-columns: 1fr; min-height: auto; }
       .info-portrait { max-height: 440px; min-height: 280px; }
@@ -1543,7 +1509,7 @@
         scroll-snap-type: x mandatory;
         gap: 12px;
         padding-bottom: 8px;
-        margin-bottom: 36px;
+        margin-bottom: 32px;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
@@ -1674,7 +1640,6 @@
 
       <div class="srv-mob-tabs" id="srv-mob-tabs" role="tablist" aria-label="Servicios"></div>
       <div class="srv-cards-grid" id="srv-cards-grid" data-design-id="srv-cards-grid" data-design-label="Grilla Servicios" data-design-role="bg"></div>
-      <div class="srv-process" id="srv-process" data-design-id="srv-process" data-design-label="Bloque Episodios" data-design-role="bg"></div>
 
       <div class="srv-polar-band" data-design-id="srv-polar-band" data-design-label="Banda Formulario Oscuro" data-design-role="cardDark">
         <div class="srv-polar-inner">
@@ -2127,14 +2092,6 @@
             if (fb) fb.scrollIntoView({ behavior: "smooth", block: "center" });
           });
         });
-
-        document.getElementById("srv-process").innerHTML = (srv.process || []).map(function (st, i) {
-          return "<div class='srv-step'>" +
-            "<span class='srv-step-num' data-edit-path='servicios.process." + i + ".step'>" + esc(st.step) + "</span>" +
-            "<strong data-edit-path='servicios.process." + i + ".title'>" + esc(st.title) + "</strong>" +
-            "<p data-edit-path='servicios.process." + i + ".desc' data-edit-multiline='1'>" + esc(st.desc) + "</p>" +
-          "</div>";
-        }).join("");
 
         // MINI-FORMULARIO (banda polar oscura)
         document.getElementById("srv-form-title").textContent = form.title || "";
