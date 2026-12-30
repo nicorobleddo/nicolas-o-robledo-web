@@ -9,7 +9,7 @@
   "use strict";
 
   let ctx = null;
-  let enabled = false;
+  let enabled = true;
   let volume = 1.0;
   let unlocked = false;
   let noiseBuf = null;
