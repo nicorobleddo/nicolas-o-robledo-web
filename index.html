@@ -386,27 +386,28 @@
       padding: 152px 24px 36px;
     }
 
-    /* Ficha editorial asimétrica 2 columnas con mayor presencia (INI-PRES) */
+    /* Barra editorial colapsada En 30 segundos › Qué resuelvo · Experiencia · Contacto */
     .quick-pitch {
       width: 100%;
-      max-width: 940px;
-      display: grid;
-      grid-template-columns: 248px minmax(0, 1fr);
-      align-items: start;
-    }
-    .qp-side {
-      padding: 4px 28px 4px 0;
-      border-right: 1px solid var(--t3-border);
+      max-width: 780px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      text-align: center;
+    }
+    .qp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
     }
     .qp-label {
       display: inline-flex;
       align-items: center;
       gap: 9px;
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--t3-heading);
@@ -419,52 +420,94 @@
       background-color: var(--t3-signal);
       flex-shrink: 0;
     }
+    .qp-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--t3-signal);
+      line-height: 1;
+    }
     .qp-tabs {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
     }
     .qp-tab {
       font-family: var(--font-display);
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--t3-muted);
-      padding: 4px 0 4px 12px;
-      border-left: 3px solid transparent;
-      text-align: left;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
       transition: color calc(0.18s * var(--motion-scale, 1)) var(--ease-out),
                   border-color calc(0.18s * var(--motion-scale, 1)) var(--ease-out);
+    }
+    .qp-tab + .qp-tab::before {
+      content: "·";
+      color: var(--t3-border);
+      font-weight: 700;
     }
     .qp-tab:hover { color: var(--t3-heading); }
     .qp-tab.is-active {
       color: var(--t3-heading);
       font-weight: 800;
-      border-left-color: var(--t3-signal);
+      border-bottom-color: var(--t3-signal);
     }
+    .qp-drawer {
+      width: 100%;
+      max-width: 660px;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows calc(0.38s * var(--motion-scale, 1)) var(--ease-out),
+                  opacity calc(0.3s * var(--motion-scale, 1)) var(--ease-out),
+                  margin-top calc(0.34s * var(--motion-scale, 1)) var(--ease-out);
+    }
+    .qp-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 22px;
+    }
+    .qp-drawer-inner { overflow: hidden; }
     .qp-body {
-      padding: 4px 0 4px 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--t3-border);
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
-      min-height: 118px;
-      animation: nor-copy-in calc(0.28s * var(--motion-scale, 1)) var(--ease-out);
+      text-align: center;
     }
     .qp-text {
       font-family: var(--font-display);
       font-size: 1.04rem;
       font-weight: 500;
-      line-height: 1.54;
+      line-height: 1.56;
       letter-spacing: -0.01em;
       color: var(--t3-text);
       max-width: 58ch;
     }
-    .qp-meta-row {
+    @keyframes nor-word-in {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .qp-word {
+      display: inline-block;
+      opacity: 0;
+      animation: nor-word-in calc(0.28s * var(--motion-scale, 1)) var(--ease-out) forwards;
+    }
+    .qp-foot-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 24px;
+      justify-content: center;
+      gap: 12px 24px;
     }
     .qp-stat {
       font-family: var(--font-mono);
@@ -477,7 +520,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 24px;
+      justify-content: center;
+      gap: 12px 18px;
     }
     .qp-cta {
       font-family: var(--font-mono);
@@ -489,6 +533,15 @@
       transition: opacity calc(0.18s * var(--motion-scale, 1)) var(--ease-out);
     }
     .qp-cta:hover { opacity: 0.68; }
+    .qp-close-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--t3-muted);
+      padding: 2px 4px;
+      transition: color calc(0.18s * var(--motion-scale, 1)) var(--ease-out);
+    }
+    .qp-close-btn:hover { color: var(--t3-heading); }
 
     /* Cabecera del dock con acceso natural a Trabajo */
     .dock-header {
@@ -1497,21 +1550,13 @@
 
       .view-inicio.is-active { min-height: 100vh; min-height: 100dvh; }
       .inicio-space { padding: 148px 16px 20px; align-items: center; }
-      .quick-pitch { grid-template-columns: 1fr; gap: 16px; text-align: center; justify-items: center; }
-      .qp-side {
-        width: 100%;
-        padding: 0 0 14px 0;
-        border-right: none;
-        border-bottom: 1px solid var(--t3-border);
-        gap: 12px;
-        align-items: center;
-      }
-      .qp-tabs { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
-      .qp-tab { border-left: none; border-bottom: 2.5px solid transparent; padding: 4px 2px; font-size: 0.9rem; }
-      .qp-tab.is-active { border-left-color: transparent; border-bottom-color: var(--t3-signal); }
-      .qp-body { padding: 0; min-height: 0; gap: 12px; align-items: center; text-align: center; }
-      .qp-meta-row, .qp-actions { justify-content: center; }
-      .qp-text { font-size: 0.95rem; line-height: 1.48; }
+      .qp-bar { flex-direction: column; gap: 10px; }
+      .qp-arrow { display: none; }
+      .qp-tabs { gap: 6px 12px; }
+      .qp-tab { font-size: 0.94rem; gap: 12px; }
+      .qp-drawer.is-open { margin-top: 16px; }
+      .qp-body { padding-top: 16px; gap: 12px; }
+      .qp-text { font-size: 0.95rem; line-height: 1.5; }
 
       .dock-header { padding: 0 14px 8px; justify-content: center; flex-direction: column; align-items: center; gap: 6px; }
       .dock-shell {
@@ -1620,17 +1665,23 @@
     <section class="view view-inicio is-active" id="view-inicio" aria-label="Inicio" data-design-id="view-inicio" data-design-label="Fondo Inicio" data-design-role="bg">
       <div class="inicio-space">
         <div class="quick-pitch" id="quick-pitch" data-design-id="quick-pitch" data-design-label="Bloque En 30 segundos" data-design-role="card">
-          <div class="qp-side">
+          <div class="qp-bar">
             <span class="qp-label" id="qp-label" data-edit-path="quickPitch.label" data-design-id="qp-label" data-design-label="Título En 30 segundos" data-design-role="heading">En 30 segundos</span>
+            <span class="qp-arrow" aria-hidden="true">&rsaquo;</span>
             <div class="qp-tabs" id="qp-tabs" role="tablist" aria-label="Resumen rápido en 30 segundos"></div>
           </div>
-          <div class="qp-body" id="qp-body" role="tabpanel">
-            <p class="qp-text" id="qp-text" data-design-id="qp-text" data-design-label="Texto En 30 segundos" data-design-role="text"></p>
-            <div class="qp-meta-row">
-              <span class="qp-stat" id="qp-stat" data-edit-path="quickPitch.anchorStat" data-design-id="qp-stat" data-design-label="Cifra +7 medios" data-design-role="signal">+7 medios · 31 obras</span>
-            </div>
-            <div class="qp-actions">
-              <button type="button" class="qp-cta" id="qp-cta" data-lens-label="ABRIR" data-design-id="qp-cta" data-design-label="Botón acción Inicio" data-design-role="heading"></button>
+          <div class="qp-drawer" id="qp-drawer" aria-hidden="true">
+            <div class="qp-drawer-inner">
+              <div class="qp-body" id="qp-body" role="tabpanel">
+                <p class="qp-text" id="qp-text" data-design-id="qp-text" data-design-label="Texto En 30 segundos" data-design-role="text"></p>
+                <div class="qp-foot-row">
+                  <span class="qp-stat" id="qp-stat" data-edit-path="quickPitch.anchorStat" data-design-id="qp-stat" data-design-label="Cifra +7 medios" data-design-role="signal">+7 medios · 31 obras</span>
+                  <div class="qp-actions">
+                    <button type="button" class="qp-cta" id="qp-cta" data-lens-label="ABRIR" data-design-id="qp-cta" data-design-label="Botón acción Inicio" data-design-role="heading"></button>
+                    <button type="button" class="qp-close-btn" id="qp-close" aria-label="Cerrar resumen">Cerrar &times;</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1927,7 +1978,7 @@
       const visorOverlay = document.getElementById("visor-overlay");
 
       let currentView = "inicio";
-      let activePitchIdx = 0;
+      let activePitchIdx = -1;
       let activePieceIdx = 0;
       let selectedNeed = "";
       let selectedCount = "";
@@ -1955,13 +2006,12 @@
         });
       });
 
-      // ---- QUICK PITCH (INI-CEN-A: 2 columnas editoriales) ----
+      // ---- QUICK PITCH (En 30 segundos › Qué resuelvo · Experiencia · Contacto) ----
       function renderQuickPitch(idx) {
         const qp = DATA.quickPitch || {};
         const tabs = Array.isArray(qp.tabs) ? qp.tabs : [];
         if (!tabs.length) return;
-        activePitchIdx = Math.max(0, Math.min(tabs.length - 1, idx));
-        const active = tabs[activePitchIdx];
+        activePitchIdx = (typeof idx === "number" && idx >= 0 && idx < tabs.length) ? idx : -1;
 
         document.getElementById("qp-label").textContent = qp.label || "En 30 segundos";
         document.getElementById("qp-stat").textContent = qp.anchorStat || "+7 medios · 31 obras";
@@ -1976,31 +2026,47 @@
           btn.className = "qp-tab" + (i === activePitchIdx ? " is-active" : "");
           btn.setAttribute("role", "tab");
           btn.setAttribute("aria-selected", i === activePitchIdx ? "true" : "false");
-          btn.setAttribute("data-lens-label", t.num);
-          btn.innerHTML = "<span data-edit-path='quickPitch.tabs." + i + ".num'>" + esc(t.num) + "</span> <span data-edit-path='quickPitch.tabs." + i + ".label'>" + esc(t.label) + "</span>";
+          btn.setAttribute("data-lens-label", "VER");
+          btn.innerHTML = "<span data-edit-path='quickPitch.tabs." + i + ".label'>" + esc(t.label) + "</span>";
           btn.addEventListener("click", function () {
-            if (body.classList.contains("studio-editing-text") || body.classList.contains("studio-annotating")) return;
+            if (body.classList.contains("studio-editing-text") || body.classList.contains("studio-annotating") || body.classList.contains("studio-designing")) return;
             window.AudioEngine.tab();
-            renderQuickPitch(i);
+            renderQuickPitch(activePitchIdx === i ? -1 : i);
           });
           tabsEl.appendChild(btn);
         });
 
-        const bodyEl = document.getElementById("qp-body");
-        bodyEl.style.animation = "none";
-        void bodyEl.offsetWidth;
-        bodyEl.style.animation = "";
-
+        const drawer = document.getElementById("qp-drawer");
         const textEl = document.getElementById("qp-text");
-        textEl.textContent = active.text || "";
+        const ctaEl = document.getElementById("qp-cta");
+
+        if (activePitchIdx < 0) {
+          drawer.classList.remove("is-open");
+          drawer.setAttribute("aria-hidden", "true");
+          return;
+        }
+
+        const active = tabs[activePitchIdx];
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+
         textEl.setAttribute("data-edit-path", "quickPitch.tabs." + activePitchIdx + ".text");
         textEl.setAttribute("data-edit-multiline", "1");
+        const rawText = active.text || "";
+        if (body.classList.contains("studio-editing-text") || window.MotionEngine.isReduced()) {
+          textEl.textContent = rawText;
+        } else {
+          const words = rawText.split(/\s+/).filter(Boolean);
+          const step = Math.min(20, Math.max(10, Math.round(460 / Math.max(1, words.length))));
+          textEl.innerHTML = words.map(function (w, wi) {
+            return "<span class='qp-word' style='animation-delay:" + (wi * step) + "ms'>" + esc(w) + "</span>";
+          }).join(" ");
+        }
 
-        const ctaEl = document.getElementById("qp-cta");
         ctaEl.textContent = active.ctaLabel || "";
         ctaEl.setAttribute("data-edit-path", "quickPitch.tabs." + activePitchIdx + ".ctaLabel");
         ctaEl.onclick = function () {
-          if (body.classList.contains("studio-editing-text") || body.classList.contains("studio-annotating")) return;
+          if (body.classList.contains("studio-editing-text") || body.classList.contains("studio-annotating") || body.classList.contains("studio-designing")) return;
           window.AudioEngine.click();
           if (active.ctaTarget === "servicios-form") {
             setView("servicios");
@@ -2015,6 +2081,10 @@
           }
         };
       }
+      document.getElementById("qp-close").addEventListener("click", function () {
+        window.AudioEngine.close();
+        renderQuickPitch(-1);
+      });
 
       function selectNeedChip(needValue) {
         if (!needValue) return;
@@ -2563,6 +2633,11 @@
       const noIntro = params.get("nointro") === "1" || params.get("skipIntro") === "1" || isStudio || seenIntro;
       if (isStudio) body.classList.add("is-studio-embed");
 
+      const qpParam = params.get("qp");
+      if (qpParam !== null && qpParam !== "") {
+        const qpi = parseInt(qpParam, 10);
+        if (!isNaN(qpi) && qpi >= 0) renderQuickPitch(qpi);
+      }
       const h = window.location.hash.replace("#", "");
       if (h && h.startsWith("pieza-")) {
         const pid = parseInt(h.replace("pieza-", ""), 10);
@@ -2679,6 +2754,8 @@
             selectedDesign = target;
             selectedDesign.classList.add("studio-design-selected");
             const cs = window.getComputedStyle(target);
+            const ovRoot = (window.NOR_TOKENS && window.NOR_TOKENS.overrides && window.NOR_TOKENS.overrides[target.dataset.designId]) || {};
+            const ovMob = ovRoot.mobile || {};
             window.parent.postMessage({
               type: "NOR_STUDIO_DESIGN_PICKED",
               designId: target.dataset.designId,
@@ -2694,7 +2771,11 @@
                 fontSize: Math.round(parseFloat(cs.fontSize) || 16),
                 textAlign: cs.textAlign || "left",
                 marginTop: Math.round(parseFloat(cs.marginTop) || 0),
-                order: parseInt(cs.order, 10) || 0
+                order: parseInt(cs.order, 10) || 0,
+                offsetX: Number(ovRoot.offsetX) || 0,
+                offsetY: Number(ovRoot.offsetY) || 0,
+                mobOffsetX: Number(ovMob.offsetX) || 0,
+                mobOffsetY: Number(ovMob.offsetY) || 0
               }
             }, "*");
             return;
@@ -2757,6 +2838,28 @@
             toggleEditText(msg.enabled);
           } else if (msg.type === "NOR_STUDIO_DESIGN_MODE") {
             toggleDesignMode(msg.enabled);
+          } else if (msg.type === "NOR_STUDIO_REORDER_SWAP" && msg.designId) {
+            const target = document.querySelector("[data-design-id=\"" + msg.designId + "\"]");
+            if (target && target.parentElement) {
+              const sibs = Array.from(target.parentElement.children).filter(function (c) {
+                return c.dataset && c.dataset.designReorder === "1" && c.dataset.designId;
+              });
+              const indexed = sibs.map(function (el, domIdx) {
+                return { el: el, id: el.dataset.designId, ord: parseInt(window.getComputedStyle(el).order, 10) || 0, domIdx: domIdx };
+              });
+              indexed.sort(function (a, b) { return a.ord !== b.ord ? a.ord - b.ord : a.domIdx - b.domIdx; });
+              const curPos = indexed.findIndex(function (x) { return x.id === msg.designId; });
+              const dir = msg.dir < 0 ? -1 : 1;
+              const swapPos = Math.max(0, Math.min(indexed.length - 1, curPos + dir));
+              if (curPos >= 0 && swapPos !== curPos) {
+                const tmp = indexed[curPos];
+                indexed[curPos] = indexed[swapPos];
+                indexed[swapPos] = tmp;
+                const orders = {};
+                indexed.forEach(function (x, i) { orders[x.id] = i; });
+                window.parent.postMessage({ type: "NOR_STUDIO_REORDER_RESULT", designId: msg.designId, orders: orders }, "*");
+              }
+            }
           } else if (msg.type === "NOR_STUDIO_CLEAR_SELECT") {
             clearDesignSelection();
           } else if (msg.type === "NOR_STUDIO_RELOAD_DATA" && msg.data) {
