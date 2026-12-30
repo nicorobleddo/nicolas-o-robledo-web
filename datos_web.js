@@ -114,23 +114,6 @@
           wide: true
         }
       ],
-      process: [
-        {
-          step: "EPISODIO 01",
-          title: "Nos sentamos",
-          desc: "Una charla para entender la práctica del estudio y reconocer en qué estado está el archivo."
-        },
-        {
-          step: "EPISODIO 02",
-          title: "Armamos el plan",
-          desc: "Propongo un plan concreto que responda a las necesidades y objetivos comerciales o teóricos del estudio."
-        },
-        {
-          step: "EPISODIO 03",
-          title: "En marcha",
-          desc: "Avanzamos por etapas acordadas, con intercambio cercano al inicio y reportes periódicos."
-        }
-      ],
       closingNote: "Archivo, dominio y web siempre a nombre del estudio · Alcance acordado por escrito.",
       form: {
         title: "Contame brevemente qué necesitás",
