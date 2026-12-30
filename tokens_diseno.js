@@ -14,10 +14,12 @@
     cardDark: "--t3-card-dark",
     cardDarkFg: "--t3-card-dark-fg",
     border: "--t3-border",
+    heading: "--t3-heading",
     text: "--t3-text",
     muted: "--t3-muted",
     accent: "--t3-accent",
     accentFg: "--t3-accent-fg",
+    signal: "--t3-signal",
     stateBg: "--t3-state-bg",
     stateFg: "--t3-state-fg"
   };
@@ -25,37 +27,51 @@
   window.NOR_TOKENS_DEFAULT = {
     global: {
       bg: "#FFFFFF",
-      band: "#F0F5F0",
+      band: "#F5F4F0",
       card: "#FFFFFF",
-      cardAlt: "#F0EFEA",
+      cardAlt: "#F2F1EC",
       cardDark: "#101E18",
       cardDarkFg: "#FCFBFA",
       border: "#DCDAD3",
+      heading: "#101E18",
       text: "#1F3D30",
-      muted: "#6E6E6A",
+      muted: "#5A635E",
       accent: "#2C5A46",
       accentFg: "#FFFFFF",
+      signal: "#F96401",
       stateBg: "#FAF9F6",
-      stateFg: "#121211"
+      stateFg: "#101E18"
     },
     sections: {
       inicio: {},
-      trabajo: {},
-      servicios: {},
+      trabajo: {
+        bg: "#FAF9F6",
+        card: "#FFFFFF",
+        heading: "#101E18",
+        signal: "#F96401"
+      },
+      servicios: {
+        bg: "#FAF9F6",
+        card: "#FFFFFF",
+        heading: "#101E18",
+        signal: "#F96401"
+      },
       info: {
         bg: "#101E18",
-        band: "#1A1A18",
-        card: "#1A1A18",
-        cardAlt: "#222220",
-        cardDark: "#0B0B0A",
-        cardDarkFg: "#F5EBCC",
-        border: "#2E2E2B",
+        band: "#172922",
+        card: "#172922",
+        cardAlt: "#1E332B",
+        cardDark: "#0B1511",
+        cardDarkFg: "#FCFBFA",
+        border: "#2A3E35",
+        heading: "#F96401",
         text: "#F96401",
-        muted: "#E26A1B",
-        accent: "#FAF9F6",
-        accentFg: "#121211",
-        stateBg: "#FAF9F6",
-        stateFg: "#121211"
+        muted: "#E27D3B",
+        accent: "#FCFBFA",
+        accentFg: "#101E18",
+        signal: "#6EE7A8",
+        stateBg: "#FCFBFA",
+        stateFg: "#101E18"
       }
     },
     photo: {
@@ -67,11 +83,11 @@
       radius: 0
     },
     audio: {
-      volume: 0.85
+      volume: 1.0
     },
     motion: {
       speed: 1.05,
-      dockZoom: 1.12
+      dockZoom: 1.14
     }
   };
 
