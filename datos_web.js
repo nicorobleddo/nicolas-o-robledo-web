@@ -37,17 +37,17 @@
           ctaTarget: "servicios"
         },
         {
-          id: "publique",
+          id: "experiencia",
           num: "02",
-          label: "Qué publiqué",
+          label: "Experiencia",
           text: "Dirección de comunicación, archivo y colaboración en prensa para Ariel Jacubovich Oficina de Arquitectura en +7 medios especializados (PLOT, Domus, ArchDaily, Metalocus, Arquine).",
           ctaLabel: "Explorar casos →",
           ctaTarget: "trabajo"
         },
         {
-          id: "empezamos",
+          id: "contacto",
           num: "03",
-          label: "Cómo empezamos",
+          label: "Contacto",
           text: "Comenzamos con una charla para entender la práctica del estudio y reconocer el estado actual del archivo. A partir de ahí propongo un plan de comunicación concreto que responda tanto a sus necesidades operativas como a sus objetivos comerciales o teóricos.",
           ctaLabel: "Completar consulta breve →",
           ctaTarget: "servicios-form"
