@@ -74,32 +74,44 @@
       sub: "Cada plan parte de la práctica del estudio y sus objetivos comerciales o teóricos. Sin prometer publicaciones ajenas: preparo el material con rigor canónico y sostengo los canales (web, Instagram, prensa) de manera ordenada y adaptada.",
       items: [
         {
+          subtitle: "01 · Un proyecto",
           title: "Piloto",
           desc: "Un solo proyecto traducido a kit de prensa para enviar a diferentes medios + carpeta lista para web personal (fotografías, memoria, dibujos, créditos).",
           refLabel: "Ver referencia de prensa y catálogo →",
           refPieceId: 1,
-          formNeed: "Piloto (1 obra)"
+          formNeed: "Piloto (1 obra)",
+          featured: false,
+          wide: false
         },
         {
+          subtitle: "02 · Fundaciones",
           title: "Pilotes",
           desc: "Para estudios con varios proyectos sin un plan de comunicación claro. Audito y normalizamos el archivo por etapas acordadas + alineamiento de web, representación gráfica e Instagram adaptados a los objetivos.",
           refLabel: "Ver referencia de gráfica y archivo →",
           refPieceId: 2,
-          formNeed: "Pilotes (ordenar archivo)"
+          formNeed: "Pilotes (ordenar archivo)",
+          featured: true,
+          wide: false
         },
         {
+          subtitle: "03 · Seguimiento",
           title: "Continuidad",
           desc: "Definidas las bases de la comunicación: acompañamiento mensual para que el estudio mantenga su constancia. Piezas para Instagram, gestión de envíos a prensa, actualizaciones web y reporte periódico.",
           refLabel: "",
           refPieceId: null,
-          formNeed: "Continuidad mensual"
+          formNeed: "Continuidad mensual",
+          featured: false,
+          wide: false
         },
         {
+          subtitle: "04 · Web a medida",
           title: "Sitio",
           desc: "Diseño y publicación del sitio web del estudio según cómo prefieran trabajarlo: que puedas subir obras vos mismo, que lo editemos juntos con alguien de tu equipo, o delegármelo por completo. Dominio y propiedad siempre a nombre del estudio.",
           refLabel: "Ver web editorial en vivo →",
           refPieceId: 3,
-          formNeed: "Sitio web"
+          formNeed: "Sitio web",
+          featured: false,
+          wide: true
         }
       ],
       process: [
