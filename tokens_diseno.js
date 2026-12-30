@@ -99,37 +99,9 @@
         "fontSize": "12px"
       }
     },
-    "srv-card-0": {
-      "mobile": {
-        "bg": "#101E18",
-        "color": "#F96401"
-      }
-    },
     "srv-card-desc-0": {
       "mobile": {
-        "color": "#FFFFFF",
         "fontSize": "15px"
-      }
-    },
-    "srv-card-title-0": {
-      "mobile": {
-        "color": "#F96401"
-      }
-    },
-    "srv-card-2": {
-      "mobile": {
-        "color": "#FFFFFF",
-        "bg": "#101E18"
-      }
-    },
-    "srv-card-desc-2": {
-      "mobile": {
-        "color": "#FFFFFF"
-      }
-    },
-    "srv-card-title-2": {
-      "mobile": {
-        "color": "#F96401"
       }
     }
   }
@@ -198,6 +170,7 @@
       if (typeof obj.bg === "string" && obj.bg.trim()) d.push("  background-color: " + obj.bg.trim() + " !important;");
       if (typeof obj.borderColor === "string" && obj.borderColor.trim()) d.push("  border-color: " + obj.borderColor.trim() + " !important;");
       if (typeof obj.fontSize === "string" && obj.fontSize.trim()) d.push("  font-size: " + obj.fontSize.trim() + " !important;");
+      if (obj.fontWeight !== undefined && obj.fontWeight !== null && String(obj.fontWeight).trim()) d.push("  font-weight: " + String(obj.fontWeight).trim() + " !important;");
       if (typeof obj.textAlign === "string" && obj.textAlign.trim()) d.push("  text-align: " + obj.textAlign.trim() + " !important;");
       if (typeof obj.marginTop === "string" && obj.marginTop.trim()) d.push("  margin-top: " + obj.marginTop.trim() + " !important;");
       if (typeof obj.marginBottom === "string" && obj.marginBottom.trim()) d.push("  margin-bottom: " + obj.marginBottom.trim() + " !important;");
@@ -213,18 +186,31 @@
     Object.keys(overrides).forEach(function (id) {
       if (!/^[a-zA-Z0-9_-]+$/.test(id)) return;
       const ov = overrides[id];
-      const baseCss = buildOverrideDecls(ov, false);
-      if (baseCss) {
-        lines.push("[data-design-id=\"" + id + "\"] {\n" + baseCss + "\n}");
+      if (!ov || typeof ov !== "object") return;
+      const legacyCss = buildOverrideDecls(ov, false);
+      if (legacyCss) {
+        lines.push("[data-design-id=\"" + id + "\"] {\n" + legacyCss + "\n}");
       }
-      if (ov && (ov.offsetX !== undefined || ov.offsetY !== undefined)) {
+      if (ov.both && typeof ov.both === "object") {
+        const bothCss = buildOverrideDecls(ov.both, true);
+        if (bothCss) {
+          lines.push("[data-design-id=\"" + id + "\"] {\n" + bothCss + "\n}");
+        }
+      }
+      if (ov.desktop && typeof ov.desktop === "object") {
+        const deskCss = buildOverrideDecls(ov.desktop, true);
+        if (deskCss) {
+          lines.push("@media (min-width: 641px) {\n  [data-design-id=\"" + id + "\"] {\n" + deskCss + "\n  }\n}");
+        }
+      }
+      if (ov.offsetX !== undefined || ov.offsetY !== undefined) {
         const ox = Number(ov.offsetX) || 0;
         const oy = Number(ov.offsetY) || 0;
         if (ox !== 0 || oy !== 0) {
           lines.push("@media (min-width: 641px) {\n  [data-design-id=\"" + id + "\"] {\n    transform: translate3d(" + ox + "px, " + oy + "px, 0) !important;\n  }\n}");
         }
       }
-      if (ov && ov.mobile && typeof ov.mobile === "object") {
+      if (ov.mobile && typeof ov.mobile === "object") {
         const mobCss = buildOverrideDecls(ov.mobile, true);
         if (mobCss) {
           lines.push("@media (max-width: 640px) {\n  [data-design-id=\"" + id + "\"] {\n" + mobCss + "\n  }\n}");
