@@ -26,7 +26,7 @@
     quickPitch: {
       label: "En 30 segundos",
       anchorStat: "+7 medios · 31 obras",
-      workLinkLabel: "Ver todo mi trabajo →",
+      workLinkLabel: "Ver todo →",
       tabs: [
         {
           id: "resuelvo",
@@ -80,7 +80,7 @@
           refLabel: "Ver referencia de prensa y catálogo →",
           refPieceId: 1,
           formNeed: "Piloto (1 obra)",
-          featured: false,
+          featured: true,
           wide: false
         },
         {
@@ -100,7 +100,7 @@
           refLabel: "",
           refPieceId: null,
           formNeed: "Continuidad mensual",
-          featured: false,
+          featured: true,
           wide: false
         },
         {
