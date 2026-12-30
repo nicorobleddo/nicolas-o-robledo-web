@@ -1,7 +1,8 @@
 /* ==========================================================================
-   datos_web.js — Contenido estructurado de la web pública v2 (v2.5)
-   Titular: Nicolás O. Robledo · 3 pestañas: TRABAJO · SERVICIOS · INFO
-   5 casos visuales (pieces) + 4 servicios + Info minimalista Cam Hicks
+   datos_web.js — Contenido estructurado de la web pública v2 (v2.6)
+   Titular: Nicolás O. Robledo · Embudo narrativo MOD-3 (4 actos)
+   3 pestañas: TRABAJO · SERVICIOS · INFO
+   4 casos profesionales + 2 investigaciones · 4 servicios (Piloto/Pilotes/Continuidad/Sitio)
    ========================================================================== */
 (function () {
   "use strict";
@@ -9,8 +10,8 @@
   window.NOR_WEB_DATA = {
     meta: {
       wordmark: "NICOLÁS O. ROBLEDO",
-      subtitle: "Buenos Aires. Comunicación arquitectónica, curaduría y archivo.",
-      inicioHint: "5 casos y archivos de obra. Pasá el cursor para ampliar o hacé clic para abrir el dossier.",
+      subtitle: "Archivo, prensa y web para estudios de arquitectura. Buenos Aires.",
+      inicioHint: "En 30 segundos: qué resuelvo, qué publiqué y cómo empezamos.",
       email: "robledonicolaass@gmail.com",
       instagram: "https://www.instagram.com/nicorobleddo",
       instagramLabel: "Instagram",
@@ -22,146 +23,296 @@
       signature: "Buenos Aires · AR · CL · UY · MX · ES"
     },
 
+    quickPitch: {
+      label: "EN 30 SEGUNDOS:",
+      tabs: [
+        {
+          id: "resuelvo",
+          num: "01",
+          label: "QUÉ RESUELVO",
+          text: "Diseño e implemento planes de comunicación para estudios de arquitectura: ordeno el archivo de obra y preparo el material para web, prensa, gráfica y redes, alineado a la práctica y los objetivos de cada estudio.",
+          ctaLabel: "Ver cómo trabajamos →",
+          ctaTarget: "servicios"
+        },
+        {
+          id: "publique",
+          num: "02",
+          label: "QUÉ PUBLIQUÉ",
+          text: "Dirección de comunicación, archivo y colaboración en prensa para Ariel Jacubovich Oficina de Arquitectura en +7 medios especializados (PLOT, Domus, ArchDaily, Metalocus, Arquine).",
+          ctaLabel: "Explorar casos →",
+          ctaTarget: "trabajo"
+        },
+        {
+          id: "empezamos",
+          num: "03",
+          label: "CÓMO EMPEZAMOS",
+          text: "Comenzamos con una charla para entender la práctica del estudio y reconocer el estado actual del archivo. A partir de ahí propongo un plan de comunicación concreto que responda tanto a sus necesidades operativas como a sus objetivos comerciales o teóricos.",
+          ctaLabel: "Completar consulta breve →",
+          ctaTarget: "servicios-form"
+        }
+      ]
+    },
+
+    trabajo: {
+      invHeading: "INVESTIGACIONES Y PROYECTOS",
+      invSub: "Base arquitectónica e investigación urbana.",
+      bridgeText: "¿Todavía no comunicás tus proyectos?",
+      bridgeCta: "Ver servicios →"
+    },
+
     info: {
-      bioMain: "Estrategia, comunicación y archivo para estudios de arquitectura. Estudiante de 4.º año (UNSAM) y ayudante de cátedra; siete publicaciones para AJOA en PLOT #86, Domus, ArchDaily, Trama, Metalocus y Arquine.",
-      servicesLinkLabel: "Ver servicios para estudios →"
+      bioMain: "Más de cuatro años en comunicación y producción: de coordinar equipos técnicos y congresos (+1.000 personas) a llevar la comunicación, el archivo y la prensa de AJOA (+7 medios: PLOT, Domus, ArchDaily, Metalocus). Hoy trabajo con estudios de manera independiente y dirijo POSMODERNECES.",
+      servicesLinkLabel: "Ver servicios →"
     },
 
     servicios: {
       kicker: "SERVICIOS PARA ESTUDIOS DE ARQUITECTURA",
-      headline: "Un solo archivo documental que alimenta Web, Prensa, Gráfica y Redes.",
-      sub: "Trabajo con estudios hispanohablantes (Argentina, Chile, Uruguay, México y España) para ordenar obras terminadas y sostener presencia editorial sin consumir horas de los socios.",
+      headline: "Un solo archivo de obra para ordenar web, prensa, gráfica y redes.",
+      sub: "Cada plan parte de la práctica del estudio y sus objetivos comerciales o teóricos. Sin prometer publicaciones ajenas: preparo el material con rigor canónico y sostengo los canales (web, Instagram, prensa) de manera ordenada y adaptada.",
       items: [
         {
-          kicker: "01 · PUESTA AL DÍA",
-          title: "Plan de Comunicación Completo",
-          desc: "Orden integral de archivo atrasado, velocidad mensual fija de obras cerradas y alineación de web, prensa, gráfica y redes bajo una misma estructura."
+          kicker: "01 · UN PROYECTO",
+          title: "Piloto",
+          desc: "Un solo proyecto traducido a kit de prensa para enviar a diferentes medios + carpeta lista para web personal (fotografías, memoria, dibujos, créditos).",
+          refLabel: "Ver referencia de prensa y catálogo →",
+          refPieceId: 1
         },
         {
-          kicker: "02 · POR UNIDAD",
-          title: "Kit de Obra",
-          desc: "Puerta de entrada para dejar una obra terminada lista para medios especializados: curaduría, memoria técnica sobria, créditos verificados y carpeta de prensa."
+          kicker: "02 · FUNDACIONES",
+          title: "Pilotes",
+          desc: "Para estudios con varios proyectos sin un plan de comunicación claro. Audito y normalizamos el archivo por etapas acordadas + alineamiento de web, representación gráfica e Instagram adaptados a los objetivos.",
+          refLabel: "Ver referencia de gráfica y archivo →",
+          refPieceId: 2
         },
         {
-          kicker: "03 · POST PUESTA AL DÍA",
-          title: "Plan de Continuidad",
-          desc: "Mantenimiento editorial periódico sin atraso acumulado: prensa, planificación en Instagram, ajustes web y reporte mensual."
+          kicker: "03 · SEGUIMIENTO",
+          title: "Continuidad",
+          desc: "Definidas las bases de la comunicación: acompañamiento mensual para que el estudio mantenga su constancia. Piezas para Instagram, gestión de envíos a prensa, actualizaciones web y reporte periódico.",
+          refLabel: "",
+          refPieceId: null
         },
         {
-          kicker: "04 · INFRAESTRUCTURA",
-          title: "Armado Web & Archivo",
-          desc: "Sitios estáticos veloces sin costo fijo de hosting o WordPress autoadministrable. Dominio, repositorio y código siempre a nombre del estudio."
+          kicker: "04 · WEB A MEDIDA",
+          title: "Sitio",
+          desc: "Diseño y publicación del sitio web del estudio según cómo prefieran trabajarlo: que puedas subir obras vos mismo, que lo editemos juntos con alguien de tu equipo, o delegármelo por completo. Dominio y propiedad siempre a nombre del estudio.",
+          refLabel: "Ver web editorial en vivo →",
+          refPieceId: 3
         }
       ],
       process: [
-        { step: "01", title: "Entrevista y diagnóstico", desc: "Reunión breve para entender el archivo real del estudio y fijar objetivos concretos." },
-        { step: "02", title: "Propuesta cerrada", desc: "Alcance enumerable, prioridades, exclusiones y calendario acordados por escrito antes de empezar." },
-        { step: "03", title: "Ejecución ordenada", desc: "Entregas por lote o sprint mensual, reporte claro y canal oficial por correo." }
+        {
+          step: "EPISODIO 01",
+          title: "Nos sentamos",
+          desc: "Una charla para entender la práctica del estudio y reconocer en qué estado está el archivo."
+        },
+        {
+          step: "EPISODIO 02",
+          title: "Armamos el plan",
+          desc: "Propongo un plan concreto que responda a las necesidades y objetivos comerciales o teóricos del estudio."
+        },
+        {
+          step: "EPISODIO 03",
+          title: "En marcha",
+          desc: "Avanzamos por etapas acordadas, con intercambio cercano al inicio y reportes periódicos."
+        }
       ],
-      closingNote: "Alcance cerrado antes de iniciar · propiedad 100% del estudio · entregas verificables.",
-      ctaLabel: "Escribir por correo"
+      closingNote: "Archivo, dominio y web siempre a nombre del estudio · Alcance acordado por escrito.",
+      form: {
+        title: "Contame brevemente qué necesitás",
+        sub: "Completá en 15 segundos y te escribo personalmente para coordinar una charla.",
+        needOptions: [
+          "Piloto (1 obra)",
+          "Pilotes (ordenar archivo)",
+          "Continuidad mensual",
+          "Sitio web",
+          "Charlar y definir"
+        ],
+        countOptions: [
+          "1 a 3 obras",
+          "4 a 10 obras",
+          "+10 obras"
+        ],
+        submitLabel: "Enviar consulta",
+        fallbackLabel: "O escribir directo por correo",
+        endpoint: "https://formsubmit.co/ajax/robledonicolaass@gmail.com"
+      },
+      infoBridgeLabel: "Quién está detrás →"
     },
 
     pieces: [
       {
         id: 1,
         code: "01",
-        title: "AJOA — Prensa, Web & Archivo",
-        category: "Prensa y Archivo",
+        inDock: true,
+        group: "caso",
+        title: "Ariel Jacubovich Oficina de Arquitectura (AJOA)",
+        shortTitle: "AJOA — Prensa & Archivo",
+        category: "Comunicación · Archivo · Prensa · Web",
+        summaryLine: "+7 medios especializados · 31 obras ordenadas",
         ratio: "ratio-tall",
         offset: false,
         visualType: "svg",
         svgVariant: "stone",
         isMaqueta: true,
-        line1: "AJOA · Prensa y Archivo",
-        line2: "ARC-003 / ARC-005 · 7 PUBLICACIONES",
-        lead: "Comunicación, prensa, sitio web WordPress y normalización de archivo (31 obras, 27.174 archivos reales) para Ariel Jacubovich Oficina de Arquitectura.",
+        line1: "AJOA",
+        line2: "+7 MEDIOS · 31 OBRAS",
+        pointStart: "Obra construida y material acumulado durante años sin una estructura unificada para web ni prensa.",
+        intervention: "Dirección de comunicación, normalización integral del archivo (31 obras), reestructuración web por líneas teóricas y preparación de material para prensa.",
+        result: "Colaboración en +7 medios especializados (PLOT #86 impresa, Domus, ArchDaily, Trama, Metalocus y Arquine) y catálogo digital operativo.",
+        bridgeLabel: "Ver cómo se trabaja un archivo →",
+        bridgeTarget: "servicios",
+        lead: "Dirección de comunicación, prensa, sitio web y normalización de archivo (31 obras) para Ariel Jacubovich Oficina de Arquitectura.",
         bullets: [
-          "7 publicaciones efectivas: PLOT #86 (impresa), Domus, ArchDaily, Trama, Metalocus y Arquine.",
-          "Reestructuración de catálogo web en 4 líneas teóricas y ordenamiento documental sin pérdida.",
-          "Detección de 23 obras sin memoria escrita, créditos pendientes y alerta de derechos de imagen."
+          "Colaboración en +7 medios especializados: PLOT #86 (impresa), Domus, ArchDaily, Trama, Metalocus y Arquine.",
+          "Reestructuración de catálogo web en líneas teóricas y ordenamiento documental completo.",
+          "Relevamiento de memorias escritas, créditos y estado de derechos por obra."
         ],
-        note: "MAQUETA VISUAL — Subir capturas web y fichas publicadas (ARC-003 / ARC-005) desde el Studio."
+        note: ""
       },
       {
         id: 2,
         code: "02",
-        title: "Cartografía y Libro AJOA",
+        inDock: true,
+        group: "caso",
+        title: "Libro y Cartografía · AJOA",
+        shortTitle: "Libro & Cartografía AJ",
         category: "Gráfica Editorial",
+        summaryLine: "+30 piezas gráficas y axonometrías",
         ratio: "ratio-low",
         offset: true,
         visualType: "svg",
         svgVariant: "light",
         isMaqueta: true,
-        line1: "Cartografía AJ",
-        line2: "ARC-004 · +30 PIEZAS EDITORIALES",
+        line1: "Libro y Cartografía",
+        line2: "+30 PIEZAS EDITORIALES",
+        pointStart: "Desarrollo de un libro monográfico que exigía coherencia visual entre obras de distintas escalas y etapas.",
+        intervention: "Producción de más de 30 dibujos, cartografías y axonometrías dentro del equipo del estudio, bajo un sistema gráfico común de línea y jerarquía.",
+        result: "Lenguaje gráfico unificado para edición impresa y difusión editorial.",
+        bridgeLabel: "Ver servicios de gráfica y archivo →",
+        bridgeTarget: "servicios",
         lead: "Desarrollo de más de 30 piezas gráficas, axonometrías y cartografías bajo un mismo sistema visual para libro monográfico en curso.",
         bullets: [
           "Código común de línea, jerarquía y leyenda para lectura arquitectónica y urbana.",
-          "Acreditación clara como producción gráfica editorial dentro del equipo del estudio.",
-          "Slot reservado (MAQUETA) para 3–5 láminas livianas del libro."
+          "Producción gráfica editorial integrada al equipo del estudio.",
+          "Material preparado para edición impresa y difusión."
         ],
-        note: "MAQUETA VISUAL — Subir selección desde AJOA_ARCHIVO_V4 (05_EDITORIAL_Y_LIBROS) en el Studio."
+        note: ""
       },
       {
         id: 3,
         code: "03",
-        title: "POSMODERNECES — Medio & Web",
-        category: "Dirección y Web",
+        inDock: true,
+        group: "caso",
+        title: "POSMODERNECES",
+        shortTitle: "POSMODERNECES",
+        category: "Dirección Editorial · Web",
+        summaryLine: "Medio independiente · Identidad, contenido y web propia",
         ratio: "ratio-portrait",
         offset: false,
         visualType: "svg",
         svgVariant: "dark",
         isMaqueta: true,
         line1: "POSMODERNECES",
-        line2: "ARC-006 · DIRECCIÓN Y WEB PROPIA",
-        lead: "Creación propia de medio editorial independiente de arquitectura contemporánea, construcción, ciudad y oficio (Instagram + sitio web propio).",
+        line2: "DIRECCIÓN EDITORIAL · WEB",
+        pointStart: "Proyecto editorial propio orientado a leer la arquitectura contemporánea, la construcción y la ciudad más allá del circuito interno de la disciplina.",
+        intervention: "Dirección editorial, identidad visual, arquitectura de contenidos y desarrollo del sitio web estático.",
+        result: "Medio independiente activo (web e Instagram) con línea gráfica y plataforma propia.",
+        bridgeLabel: "Ver servicio Sitio →",
+        bridgeTarget: "servicios",
+        lead: "Creación y dirección de un medio editorial independiente de arquitectura contemporánea, construcción, ciudad y oficio.",
         bullets: [
-          "Diseño editorial, identidad visual, arquitectura de contenidos y publicación web estática.",
-          "Frontera editorial estricta: proyecto independiente, separado de la consultoría comercial.",
-          "Acreditado únicamente como obra propia de dirección editorial y diseño web."
+          "Diseño editorial, identidad visual y arquitectura de contenidos.",
+          "Sitio web estático liviano y presencia coordinada en Instagram.",
+          "Desarrollo integral de plataforma y línea gráfica propia."
         ],
-        note: "MAQUETA VISUAL — Subir capturas limpias de web y portada (ARC-006) desde el Studio."
+        note: ""
       },
       {
         id: 4,
         code: "04",
-        title: "Proyectos de Arquitectura · UNSAM",
-        category: "Arquitectura",
-        ratio: "ratio-wide",
+        inDock: false,
+        group: "caso",
+        title: "Taller Ciclo Inicial · UNSAM",
+        shortTitle: "Taller Ciclo Inicial UNSAM",
+        category: "Estrategia en Redes",
+        summaryLine: "@tallercicloinicial.unsam · Estrategia sostenida en el tiempo",
+        ratio: "ratio-square",
         offset: true,
         visualType: "svg",
-        svgVariant: "stone",
+        svgVariant: "light",
         isMaqueta: true,
-        line1: "Proyectos UNSAM",
-        line2: "ARC-001 / ARC-002 · OBRA GRUPAL",
-        lead: "Selección acotada de dos proyectos académicos recientes (4.º año Arquitectura UNSAM), presentados con material existente y crédito grupal explícito.",
+        line1: "Taller Ciclo Inicial",
+        line2: "@TALLERCICLOINICIAL.UNSAM",
+        externalUrl: "https://www.instagram.com/tallercicloinicial.unsam/",
+        externalLabel: "Ver @tallercicloinicial.unsam →",
+        pointStart: "Necesidad de comunicar la producción y el enfoque del Taller de Ciclo Inicial (UNSAM) con continuidad visual en Instagram.",
+        intervention: "Armado de la cuenta, definición de criterios gráficos y estrategia inicial de publicación.",
+        result: "Sistema editorial simple que el equipo pudo seguir sosteniendo en el tiempo.",
+        bridgeLabel: "Ver servicio Continuidad →",
+        bridgeTarget: "servicios",
+        lead: "Armado de identidad digital y estrategia inicial de publicación en Instagram para el Taller de Ciclo Inicial (UNSAM).",
         bullets: [
-          "Último proyecto de taller y proyecto anterior, sin reformulaciones artificiales.",
-          "Acreditación transparente del equipo de trabajo y la cátedra correspondiente.",
-          "Slot reservado (MAQUETA) para 2–3 imágenes ya existentes de entrega."
+          "Definición de grilla, criterios gráficos y ritmo de publicación.",
+          "Estructura simple pensada para continuidad del equipo docente.",
+          "Canal activo en Instagram (@tallercicloinicial.unsam)."
         ],
-        note: "MAQUETA VISUAL — Subir 2–3 láminas existentes (ARC-001 / ARC-002) desde el Studio."
+        note: ""
       },
       {
         id: 5,
-        code: "05",
-        title: "Investigación Barcelona · Plan Cerdà",
+        code: "A",
+        inDock: false,
+        group: "investigacion",
+        title: "Plan Cerdà y borde costero (Barcelona)",
+        shortTitle: "Barcelona · Plan Cerdà",
         category: "Investigación",
+        summaryLine: "Estudio morfológico sobre la disolución de la manzana hacia la costa",
         ratio: "ratio-square",
         offset: false,
         visualType: "svg",
         svgVariant: "light",
         isMaqueta: true,
         line1: "Barcelona · Cerdà",
-        line2: "ARC-007 · DISOLUCIÓN HACIA LA COSTA",
-        lead: "Estudio morfológico sobre el crecimiento urbano de Barcelona y cómo la manzana típica de Cerdà se transforma al acercarse al frente costero.",
+        line2: "INVESTIGACIÓN MORFOLÓGICA",
+        pointStart: "Análisis urbano sobre el encuentro entre la retícula ortogonal del Eixample y la geometría costera de Barcelona.",
+        intervention: "Lectura morfológica comparada y representación gráfica de la transformación de la manzana típica hacia el borde marítimo.",
+        result: "Base analítica y visual orientada a divulgación arquitectónica y urbana.",
+        bridgeLabel: "Ver servicios para estudios →",
+        bridgeTarget: "servicios",
+        lead: "Investigación morfológica sobre el crecimiento urbano de Barcelona y la disolución de la manzana de Cerdà hacia el frente costero.",
         bullets: [
           "Lectura comparada entre retícula ortogonal consolidada y borde marítimo.",
-          "Base gráfica y analítica orientada a comunicación y divulgación urbana.",
-          "Slot reservado (MAQUETA) para gráficos e imágenes de la investigación."
+          "Base gráfica y analítica orientada a comunicación y divulgación urbana."
         ],
-        note: "MAQUETA VISUAL — Subir láminas reales del estudio (ARC-007) desde el Studio."
+        note: ""
+      },
+      {
+        id: 6,
+        code: "B",
+        inDock: false,
+        group: "investigacion",
+        title: "Proyectos de Taller · Arquitectura UNSAM",
+        shortTitle: "Proyectos UNSAM",
+        category: "Arquitectura",
+        summaryLine: "Selección de obra proyectual reciente en 4.º año (trabajo grupal)",
+        ratio: "ratio-wide",
+        offset: true,
+        visualType: "svg",
+        svgVariant: "stone",
+        isMaqueta: true,
+        line1: "Proyectos UNSAM",
+        line2: "4.º AÑO · TRABAJO GRUPAL",
+        pointStart: "Recorrido proyectual en taller universitario (4.º año Arquitectura, UNSAM).",
+        intervention: "Selección acotada de obra reciente desarrollada en equipo dentro de cátedra.",
+        result: "Registro documental del proceso proyectual con acreditación grupal explícita.",
+        bridgeLabel: "Ver servicios para estudios →",
+        bridgeTarget: "servicios",
+        lead: "Selección de dos proyectos académicos recientes (4.º año Arquitectura UNSAM), con acreditación explícita del trabajo grupal.",
+        bullets: [
+          "Último proyecto de taller y proyecto anterior.",
+          "Acreditación transparente del equipo de trabajo y cátedra."
+        ],
+        note: ""
       }
     ]
   };
