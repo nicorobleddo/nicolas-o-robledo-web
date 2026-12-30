@@ -295,65 +295,7 @@
       pointer-events: none;
     }
 
-    /* Barra mínima de audio integrada al pie (sin firmas repetidas, nunca fixed) */
-    .view-audio-bar {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding: 12px 24px 16px;
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-    .view-audio-bar--flush {
-      padding: 16px 0 22px;
-      max-width: 1272px;
-    }
-    .view-audio-bar--polar .btn-audio-toggle {
-      border-color: color-mix(in srgb, var(--t3-card-dark-fg) 32%, transparent);
-      color: color-mix(in srgb, var(--t3-card-dark-fg) 80%, transparent);
-    }
-    .view-audio-bar--polar .btn-audio-toggle:hover,
-    .view-audio-bar--polar .btn-audio-toggle.is-on {
-      border-color: var(--t3-signal);
-      color: var(--t3-card-dark-fg);
-    }
-    .btn-audio-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 5px 10px;
-      border: 1px solid var(--t3-border);
-      border-radius: var(--t3-radius, 0px);
-      background-color: transparent;
-      color: var(--t3-muted);
-      min-height: 32px;
-      transition: border-color calc(0.16s * var(--motion-scale, 1)) var(--ease-out),
-                  color calc(0.16s * var(--motion-scale, 1)) var(--ease-out);
-    }
-    .btn-audio-toggle:hover { border-color: var(--t3-signal); color: var(--t3-heading); }
-    .btn-audio-toggle.is-on { color: var(--t3-heading); border-color: var(--t3-signal); }
-    .audio-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 10px;
-    }
-    .audio-bars i {
-      display: block;
-      width: 2px;
-      background-color: currentColor;
-      height: 3px;
-      transition: height calc(0.18s * var(--motion-scale, 1)) var(--ease-out);
-    }
-    .btn-audio-toggle.is-on .audio-bars i:nth-child(1) { height: 5px; }
-    .btn-audio-toggle.is-on .audio-bars i:nth-child(2) { height: 10px; }
-    .btn-audio-toggle.is-on .audio-bars i:nth-child(3) { height: 6px; }
-    body.is-studio-embed .btn-audio-toggle { display: none; }
+    /* Audio táctil silencioso al pasear el mouse, sin controles visibles */
 
     /* =====================================================================
        VISTAS PRINCIPALES
@@ -543,22 +485,15 @@
     }
     .qp-close-btn:hover { color: var(--t3-heading); }
 
-    /* Cabecera del dock con acceso natural a Trabajo */
-    .dock-header {
+    /* Pie limpio debajo de la tira de láminas (solo "Ver todo →" alineado a la izquierda) */
+    .dock-footer {
       width: 100%;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 0 24px 10px;
+      padding: 6px 24px 20px;
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .dock-header-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--t3-muted);
+      align-items: center;
+      justify-content: flex-start;
     }
     .dock-work-link {
       font-family: var(--font-mono);
@@ -1558,7 +1493,7 @@
       .qp-body { padding-top: 16px; gap: 12px; }
       .qp-text { font-size: 0.95rem; line-height: 1.5; }
 
-      .dock-header { padding: 0 14px 8px; justify-content: center; flex-direction: column; align-items: center; gap: 6px; }
+      .dock-footer { padding: 8px 14px 20px; justify-content: flex-start; }
       .dock-shell {
         padding: 10px 0 12px;
         overflow-x: auto;
@@ -1595,8 +1530,6 @@
       .dock-item.ratio-square { height: 120px; }
 
       .cur-crop { display: none; }
-      .view-audio-bar { padding: 10px 14px 18px; }
-      .view-audio-bar--flush { padding: 14px 0 16px; }
 
       .view-trabajo { padding: 122px 14px 24px; }
       .view-servicios { padding: 122px 14px 0; }
@@ -1688,18 +1621,11 @@
       </div>
 
       <div>
-        <div class="dock-header" data-design-id="dock-header" data-design-label="Encabezado Archivo" data-design-role="muted">
-          <span class="dock-header-label">Archivo seleccionado</span>
-          <button type="button" class="dock-work-link" id="dock-work-link" data-edit-path="quickPitch.workLinkLabel" data-lens-label="IR" data-design-id="dock-work-link" data-design-label="Enlace Ver todo mi trabajo" data-design-role="heading">Ver todo mi trabajo →</button>
-        </div>
         <div class="dock-shell">
           <div class="dock-track" id="dock-track" data-design-id="dock-track" data-design-label="Tira de láminas" data-design-role="bg"></div>
         </div>
-        <div class="view-audio-bar">
-          <button type="button" class="btn-audio-toggle" data-audio-toggle aria-pressed="false" aria-label="Activar o silenciar sonido táctil">
-            <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span data-audio-label>Sonido · Off</span>
-          </button>
+        <div class="dock-footer">
+          <button type="button" class="dock-work-link" id="dock-work-link" data-edit-path="quickPitch.workLinkLabel" data-lens-label="IR" data-design-id="dock-work-link" data-design-label="Enlace Ver todo" data-design-role="heading">Ver todo →</button>
         </div>
       </div>
     </section>
@@ -1719,13 +1645,6 @@
       <div class="section-bridge" id="work-bridge" data-design-id="work-bridge" data-design-label="Puente a Servicios" data-design-role="bg">
         <span class="section-bridge-text" id="work-bridge-text" data-edit-path="trabajo.bridgeText"></span>
         <button type="button" class="bridge-link" id="work-bridge-cta" data-edit-path="trabajo.bridgeCta" data-lens-label="IR"></button>
-      </div>
-
-      <div class="view-audio-bar view-audio-bar--flush">
-        <button type="button" class="btn-audio-toggle" data-audio-toggle aria-pressed="false" aria-label="Activar o silenciar sonido táctil">
-          <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span data-audio-label>Sonido · Off</span>
-        </button>
       </div>
     </section>
 
@@ -1778,13 +1697,6 @@
             </div>
             <button type="button" class="bridge-link" id="srv-info-bridge" data-edit-path="servicios.infoBridgeLabel" data-lens-label="INFO">Quién está detrás →</button>
           </div>
-
-          <div class="view-audio-bar view-audio-bar--flush view-audio-bar--polar">
-            <button type="button" class="btn-audio-toggle" data-audio-toggle aria-pressed="false" aria-label="Activar o silenciar sonido táctil">
-              <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-audio-label>Sonido · Off</span>
-            </button>
-          </div>
         </div>
       </div>
     </section>
@@ -1809,10 +1721,6 @@
             <div class="info-links" id="info-links"></div>
             <div class="info-footer-right">
               <div class="info-signature" id="info-signature" data-edit-path="meta.signature"></div>
-              <button type="button" class="btn-audio-toggle" data-audio-toggle aria-pressed="false" aria-label="Activar o silenciar sonido táctil">
-                <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span data-audio-label>Sonido · Off</span>
-              </button>
             </div>
           </div>
         </div>
@@ -1989,22 +1897,6 @@
         body.classList.toggle("is-scrolled", window.scrollY > 18);
       }
       window.addEventListener("scroll", syncScrollClass, { passive: true });
-
-      // ---- AUDIO TOGGLES SINCRONIZADOS ----
-      function syncAudioButtons(on) {
-        document.querySelectorAll("[data-audio-toggle]").forEach(function (btn) {
-          btn.classList.toggle("is-on", on);
-          btn.setAttribute("aria-pressed", on ? "true" : "false");
-          const lbl = btn.querySelector("[data-audio-label]");
-          if (lbl) lbl.textContent = on ? "Sonido · On" : "Sonido · Off";
-        });
-      }
-      document.querySelectorAll("[data-audio-toggle]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const on = window.AudioEngine.toggle();
-          syncAudioButtons(on);
-        });
-      });
 
       // ---- QUICK PITCH (En 30 segundos › Qué resuelvo · Experiencia · Contacto) ----
       function renderQuickPitch(idx) {
@@ -2769,6 +2661,7 @@
                 bg: rgbToHex(cs.backgroundColor),
                 borderColor: rgbToHex(cs.borderTopColor),
                 fontSize: Math.round(parseFloat(cs.fontSize) || 16),
+                fontWeight: parseInt(cs.fontWeight, 10) || 400,
                 textAlign: cs.textAlign || "left",
                 marginTop: Math.round(parseFloat(cs.marginTop) || 0),
                 order: parseInt(cs.order, 10) || 0,
