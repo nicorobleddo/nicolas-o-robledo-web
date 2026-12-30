@@ -1,8 +1,8 @@
 /* ==========================================================================
    audio-engine.js — Motor micro-foley offline (Web Audio API, sin MP3)
-   v3.0 (AUD-FIX): desbloqueo inmediato en primer pointerdown/click,
-   clic seco audible tipo obturador (gainPeak 0.10-0.14, 24-45 ms,
-   lowpass <= 1400 Hz) y pulso grave suave en transicion polar.
+   v3.1 (BUG-AUD): doble capa acustica (cuerpo tonal + transiente seco de 8 ms
+   tipo obturador mecanico), ganancia claramente audible en notebook speakers
+   (gainPeak 0.26-0.36) y desbloqueo inmediato en primer gesto.
    Mudo por defecto y silencioso al pasear el mouse.
    ========================================================================== */
 (function () {
@@ -10,8 +10,9 @@
 
   let ctx = null;
   let enabled = false;
-  let volume = 0.85;
+  let volume = 1.0;
   let unlocked = false;
+  let noiseBuf = null;
 
   function ensureContext() {
     if (ctx) return ctx;
@@ -20,6 +21,22 @@
       if (!AC) return null;
       ctx = new AC();
       return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getNoiseBuffer(ac) {
+    if (noiseBuf) return noiseBuf;
+    try {
+      const len = Math.max(128, Math.floor(ac.sampleRate * 0.012));
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      }
+      noiseBuf = buf;
+      return buf;
     } catch (e) {
       return null;
     }
@@ -40,7 +57,7 @@
   document.addEventListener("pointerdown", unlockOnGesture, { passive: true });
   document.addEventListener("click", unlockOnGesture, { passive: true });
 
-  function playFoley(freqStart, freqEnd, durationMs, gainPeak, type, cutoffHz) {
+  function playFoley(freqStart, freqEnd, durationMs, gainPeak, type, cutoffHz, withTransient) {
     if (!enabled) return;
     const ac = ensureContext();
     if (!ac) return;
@@ -49,10 +66,14 @@
         ac.resume().catch(function () {});
       }
       const now = ac.currentTime;
-      const dur = Math.max(0.024, Math.min(0.045, durationMs / 1000));
-      const fStart = Math.max(55, Math.min(1400, freqStart));
-      const fEnd = Math.max(48, Math.min(1400, freqEnd));
+      const dur = Math.max(0.024, Math.min(0.065, durationMs / 1000));
+      const fStart = Math.max(55, Math.min(1800, freqStart));
+      const fEnd = Math.max(48, Math.min(1800, freqEnd));
 
+      const safeVol = Math.max(0.05, Math.min(1.25, volume));
+      const peak = Math.max(0.04, Math.min(0.45, gainPeak * safeVol));
+
+      // Capa 1: cuerpo tonal calido
       const osc = ac.createOscillator();
       const filter = ac.createBiquadFilter();
       const gain = ac.createGain();
@@ -62,11 +83,9 @@
       osc.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(Math.max(220, Math.min(1400, cutoffHz || 1100)), now);
-      filter.Q.setValueAtTime(0.7, now);
+      filter.frequency.setValueAtTime(Math.max(240, Math.min(2000, cutoffHz || 1400)), now);
+      filter.Q.setValueAtTime(0.85, now);
 
-      const safeVol = Math.max(0.05, Math.min(1.2, volume));
-      const peak = Math.max(0.02, Math.min(0.16, gainPeak * safeVol));
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.linearRampToValueAtTime(peak, now + 0.003);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -76,7 +95,28 @@
       gain.connect(ac.destination);
 
       osc.start(now);
-      osc.stop(now + dur + 0.008);
+      osc.stop(now + dur + 0.01);
+
+      // Capa 2: transiente seco de 8 ms tipo obturador
+      if (withTransient !== false) {
+        const nb = getNoiseBuffer(ac);
+        if (nb) {
+          const src = ac.createBufferSource();
+          src.buffer = nb;
+          const bp = ac.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(1500, now);
+          bp.Q.setValueAtTime(1.1, now);
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(peak * 0.36, now);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.009);
+          src.connect(bp);
+          bp.connect(ng);
+          ng.connect(ac.destination);
+          src.start(now);
+          src.stop(now + 0.012);
+        }
+      }
     } catch (e) {}
   }
 
@@ -92,7 +132,7 @@
       enabled = !!val;
       if (enabled) {
         unlockOnGesture();
-        playFoley(680, 220, 28, 0.11, "triangle", 1250);
+        playFoley(720, 230, 32, 0.30, "triangle", 1500, true);
       }
       return enabled;
     },
@@ -103,22 +143,22 @@
       // Silencioso intencionalmente: cero ruido al pasear el mouse.
     },
     tab: function () {
-      playFoley(760, 240, 24, 0.10, "triangle", 1300);
+      playFoley(820, 260, 28, 0.28, "triangle", 1600, true);
     },
     flip: function () {
-      playFoley(620, 210, 26, 0.10, "triangle", 1200);
+      playFoley(660, 210, 30, 0.28, "triangle", 1450, true);
     },
     click: function () {
-      playFoley(840, 260, 30, 0.12, "triangle", 1380);
+      playFoley(880, 280, 34, 0.34, "triangle", 1700, true);
     },
     open: function () {
-      playFoley(880, 280, 34, 0.13, "triangle", 1400);
+      playFoley(940, 300, 38, 0.36, "triangle", 1800, true);
     },
     polar: function () {
-      playFoley(115, 68, 42, 0.12, "sine", 420);
+      playFoley(130, 68, 55, 0.34, "sine", 480, false);
     },
     close: function () {
-      playFoley(460, 150, 30, 0.10, "sine", 920);
+      playFoley(520, 160, 32, 0.26, "sine", 1100, true);
     }
   };
 })();
