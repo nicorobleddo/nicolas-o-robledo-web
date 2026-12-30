@@ -145,6 +145,7 @@
     }
     .intro-overlay.is-fading { opacity: 0; pointer-events: none; }
     .intro-overlay.is-hidden { display: none; }
+    html.skip-intro-boot .intro-overlay { display: none !important; }
     .intro-wordmark {
       font-family: var(--font-display);
       font-size: clamp(1.9rem, 5.2vw, 4.6rem);
@@ -1570,11 +1571,27 @@
     }
     .reduced-motion * { transition: none !important; animation: none !important; }
   </style>
+  <script src="./tokens_diseno.js" charset="UTF-8"></script>
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        var hash = (window.location.hash || "").replace(/^#/, "");
+        var seen = false;
+        try { seen = sessionStorage.getItem("nor_intro_seen") === "1"; } catch (e) {}
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var isSubview = hash === "trabajo" || hash === "servicios" || hash === "info" || hash.indexOf("pieza-") === 0;
+        if (qs.get("studio") === "1" || qs.get("nointro") === "1" || qs.get("skipIntro") === "1" || seen || reduced || isSubview) {
+          document.documentElement.classList.add("skip-intro-boot");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body data-section="inicio">
 
-  <!-- APERTURA IDENTITARIA NOR (~1.25 s, omitible con clic) -->
-  <div class="intro-overlay is-hidden" id="intro-overlay" aria-hidden="true">
+  <!-- APERTURA IDENTITARIA NOR (~1.25 s, omitible con clic; visible desde el frame 0) -->
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
     <div class="intro-wordmark" id="intro-wordmark" aria-label="Nicolás O. Robledo"><span class="intro-init">N</span><span class="intro-exp">ICOLÁS&nbsp;</span><span class="intro-init">O</span><span class="intro-exp">.&nbsp;</span><span class="intro-init">R</span><span class="intro-exp">OBLEDO</span></div>
     <div class="intro-rule"></div>
   </div>
@@ -1770,7 +1787,6 @@
   <script src="./vendor/audio-engine.js" charset="UTF-8"></script>
   <script src="./vendor/motion-engine.js" charset="UTF-8"></script>
   <script src="./datos_web.js" charset="UTF-8"></script>
-  <script src="./tokens_diseno.js" charset="UTF-8"></script>
   <script>
     (function () {
       "use strict";
