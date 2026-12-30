@@ -1,6 +1,6 @@
 /* ==========================================================================
-   motion-engine.js — Motor offline de inercia, dock interactivo y calibración
-   Sin CDNs ni dependencias externas. Respeta prefers-reduced-motion.
+   motion-engine.js — Motor offline de inercia, dock interactivo y lente óptico
+   Sin CDNs ni dependencias externas. Respeta prefers-reduced-motion y touch.
    ========================================================================== */
 (function () {
   "use strict";
@@ -51,7 +51,7 @@
     const activeView = document.querySelector(".view-trabajo.is-active, .view-servicios.is-active");
     if (!activeView) return;
     if (e.ctrlKey || e.metaKey) return;
-    if (e.target && e.target.closest(".cal-panel, .modal-box, .visor-body")) return;
+    if (e.target && e.target.closest(".cal-panel, .modal-box, .visor-body, textarea")) return;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     if (maxScroll <= 4) return;
     e.preventDefault();
@@ -70,6 +70,96 @@
       state.reduced = !!ev.matches;
       document.documentElement.classList.toggle("reduced-motion", state.reduced);
     });
+  }
+
+  function initOpticalLensCursor() {
+    if (state.reduced) return;
+    if (window.innerWidth <= 768) return;
+    if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("studio") === "1") return;
+
+    let lens = document.getElementById("optical-lens");
+    if (!lens) {
+      lens = document.createElement("div");
+      lens.id = "optical-lens";
+      lens.className = "optical-lens";
+      lens.setAttribute("aria-hidden", "true");
+      document.body.appendChild(lens);
+    }
+    let labelEl = lens.querySelector(".optical-lens-label");
+    if (!labelEl) {
+      labelEl = document.createElement("span");
+      labelEl.className = "optical-lens-label";
+      lens.appendChild(labelEl);
+    }
+
+    document.body.classList.add("has-optical-lens");
+
+    let targetX = -100;
+    let targetY = -100;
+    let curX = -100;
+    let curY = -100;
+    let visible = false;
+    let lensRaf = null;
+
+    function tick() {
+      curX += (targetX - curX) * 0.18;
+      curY += (targetY - curY) * 0.18;
+      lens.style.transform = "translate3d(" + curX.toFixed(1) + "px, " + curY.toFixed(1) + "px, 0)";
+      if (Math.abs(targetX - curX) > 0.25 || Math.abs(targetY - curY) > 0.25) {
+        lensRaf = window.requestAnimationFrame(tick);
+      } else {
+        lensRaf = null;
+      }
+    }
+
+    function updateStateFromTarget(el) {
+      if (!el || !el.closest) {
+        lens.classList.remove("is-active");
+        labelEl.textContent = "";
+        return;
+      }
+      const labeled = el.closest("[data-lens-label]");
+      if (labeled) {
+        lens.classList.add("is-active");
+        labelEl.textContent = labeled.getAttribute("data-lens-label") || "";
+        return;
+      }
+      const interactive = el.closest("a, button");
+      if (interactive) {
+        lens.classList.add("is-active");
+        labelEl.textContent = "";
+      } else {
+        lens.classList.remove("is-active");
+        labelEl.textContent = "";
+      }
+    }
+
+    document.addEventListener("mousemove", function (e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!visible) {
+        curX = targetX;
+        curY = targetY;
+        visible = true;
+        lens.classList.add("is-visible");
+      }
+      updateStateFromTarget(e.target);
+      if (!lensRaf) lensRaf = window.requestAnimationFrame(tick);
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", function () {
+      visible = false;
+      lens.classList.remove("is-visible", "is-active");
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth <= 768) {
+        document.body.classList.remove("has-optical-lens");
+        lens.classList.remove("is-visible");
+      }
+    }, { passive: true });
   }
 
   window.MotionEngine = {
@@ -157,6 +247,7 @@
         });
       });
     },
+    initOpticalLensCursor: initOpticalLensCursor,
     applySpeedVar: applySpeedVar
   };
 
