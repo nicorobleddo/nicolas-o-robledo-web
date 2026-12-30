@@ -1435,6 +1435,8 @@
     /* Estilos exclusivamente internos cuando corre en iframe del Studio */
     .studio-edit-outline { outline: 1px dashed var(--t3-accent); outline-offset: 2px; cursor: text !important; }
     .studio-annotate-outline { outline: 2px dashed var(--t3-accent) !important; outline-offset: 2px; cursor: crosshair !important; }
+    .studio-design-hover { outline: 1.5px dashed var(--t3-signal) !important; outline-offset: 2px; cursor: pointer !important; }
+    .studio-design-selected { outline: 2px solid var(--t3-signal) !important; outline-offset: 3px; }
 
     /* =====================================================================
        RESPONSIVE
@@ -1600,47 +1602,47 @@
   </div>
 
   <!-- CABECERA SIMÉTRICA BAR-C INVERTIDO: SERVICIOS | WORDMARK | INFO -->
-  <header class="site-header" id="site-header">
-    <button type="button" class="nav-btn nav-left" id="nav-servicios" aria-label="Abrir vista Servicios" data-lens-label="IR">
+  <header class="site-header" id="site-header" data-design-id="site-header" data-design-label="Cabecera" data-design-role="bg">
+    <button type="button" class="nav-btn nav-left" id="nav-servicios" aria-label="Abrir vista Servicios" data-lens-label="IR" data-design-id="nav-servicios" data-design-label="Botón Servicios" data-design-role="text">
       <span>SERVICIOS</span><span class="nav-dot" aria-hidden="true"></span>
     </button>
     <div class="brand-center" id="nav-inicio" role="button" tabindex="0" aria-label="Volver al inicio" data-lens-label="INICIO">
-      <div class="brand-wordmark" id="brand-wordmark" data-edit-path="meta.wordmark">NICOLÁS O. ROBLEDO</div>
-      <div class="brand-subtitle" id="brand-subtitle" data-edit-path="meta.subtitle">Archivo, prensa y web para estudios de arquitectura. Buenos Aires.</div>
+      <div class="brand-wordmark" id="brand-wordmark" data-edit-path="meta.wordmark" data-design-id="brand-wordmark" data-design-label="Nombre principal" data-design-role="heading">NICOLÁS O. ROBLEDO</div>
+      <div class="brand-subtitle" id="brand-subtitle" data-edit-path="meta.subtitle" data-design-id="brand-subtitle" data-design-label="Subtítulo Inicio" data-design-role="muted">Archivo, prensa y web para estudios de arquitectura. Buenos Aires.</div>
     </div>
-    <button type="button" class="nav-btn nav-right" id="nav-info" aria-label="Abrir vista Info" data-lens-label="INFO">
+    <button type="button" class="nav-btn nav-right" id="nav-info" aria-label="Abrir vista Info" data-lens-label="INFO" data-design-id="nav-info" data-design-label="Botón Info" data-design-role="text">
       <span class="nav-dot" aria-hidden="true"></span><span>INFO</span>
     </button>
   </header>
 
   <main>
     <!-- VISTA 1: INICIO -->
-    <section class="view view-inicio is-active" id="view-inicio" aria-label="Inicio">
+    <section class="view view-inicio is-active" id="view-inicio" aria-label="Inicio" data-design-id="view-inicio" data-design-label="Fondo Inicio" data-design-role="bg">
       <div class="inicio-space">
-        <div class="quick-pitch" id="quick-pitch">
+        <div class="quick-pitch" id="quick-pitch" data-design-id="quick-pitch" data-design-label="Bloque En 30 segundos" data-design-role="card">
           <div class="qp-side">
-            <span class="qp-label" id="qp-label" data-edit-path="quickPitch.label">En 30 segundos</span>
+            <span class="qp-label" id="qp-label" data-edit-path="quickPitch.label" data-design-id="qp-label" data-design-label="Título En 30 segundos" data-design-role="heading">En 30 segundos</span>
             <div class="qp-tabs" id="qp-tabs" role="tablist" aria-label="Resumen rápido en 30 segundos"></div>
           </div>
           <div class="qp-body" id="qp-body" role="tabpanel">
-            <p class="qp-text" id="qp-text"></p>
+            <p class="qp-text" id="qp-text" data-design-id="qp-text" data-design-label="Texto En 30 segundos" data-design-role="text"></p>
             <div class="qp-meta-row">
-              <span class="qp-stat" id="qp-stat" data-edit-path="quickPitch.anchorStat">+7 medios · 31 obras</span>
+              <span class="qp-stat" id="qp-stat" data-edit-path="quickPitch.anchorStat" data-design-id="qp-stat" data-design-label="Cifra +7 medios" data-design-role="signal">+7 medios · 31 obras</span>
             </div>
             <div class="qp-actions">
-              <button type="button" class="qp-cta" id="qp-cta" data-lens-label="ABRIR"></button>
+              <button type="button" class="qp-cta" id="qp-cta" data-lens-label="ABRIR" data-design-id="qp-cta" data-design-label="Botón acción Inicio" data-design-role="heading"></button>
             </div>
           </div>
         </div>
       </div>
 
       <div>
-        <div class="dock-header">
+        <div class="dock-header" data-design-id="dock-header" data-design-label="Encabezado Archivo" data-design-role="muted">
           <span class="dock-header-label">Archivo seleccionado</span>
-          <button type="button" class="dock-work-link" id="dock-work-link" data-edit-path="quickPitch.workLinkLabel" data-lens-label="IR">Ver todo mi trabajo →</button>
+          <button type="button" class="dock-work-link" id="dock-work-link" data-edit-path="quickPitch.workLinkLabel" data-lens-label="IR" data-design-id="dock-work-link" data-design-label="Enlace Ver todo mi trabajo" data-design-role="heading">Ver todo mi trabajo →</button>
         </div>
         <div class="dock-shell">
-          <div class="dock-track" id="dock-track"></div>
+          <div class="dock-track" id="dock-track" data-design-id="dock-track" data-design-label="Tira de láminas" data-design-role="bg"></div>
         </div>
         <div class="view-audio-bar">
           <button type="button" class="btn-audio-toggle" data-audio-toggle aria-pressed="false" aria-label="Activar o silenciar sonido táctil">
@@ -1652,10 +1654,10 @@
     </section>
 
     <!-- VISTA 2: TRABAJO (4 casos profesionales + Investigaciones + puente) -->
-    <section class="view view-trabajo" id="view-trabajo" aria-label="Trabajo">
+    <section class="view view-trabajo" id="view-trabajo" aria-label="Trabajo" data-design-id="view-trabajo" data-design-label="Fondo Trabajo" data-design-role="bg">
       <div class="work-grid" id="work-grid"></div>
 
-      <div class="inv-section" id="inv-section">
+      <div class="inv-section" id="inv-section" data-design-id="inv-section" data-design-label="Bloque Investigaciones" data-design-role="bg">
         <div class="inv-head">
           <span class="inv-heading" id="inv-heading" data-edit-path="trabajo.invHeading">INVESTIGACIONES Y PROYECTOS</span>
           <span class="inv-sub" id="inv-sub" data-edit-path="trabajo.invSub"></span>
@@ -1663,7 +1665,7 @@
         <div class="inv-grid" id="inv-grid"></div>
       </div>
 
-      <div class="section-bridge" id="work-bridge">
+      <div class="section-bridge" id="work-bridge" data-design-id="work-bridge" data-design-label="Puente a Servicios" data-design-role="bg">
         <span class="section-bridge-text" id="work-bridge-text" data-edit-path="trabajo.bridgeText"></span>
         <button type="button" class="bridge-link" id="work-bridge-cta" data-edit-path="trabajo.bridgeCta" data-lens-label="IR"></button>
       </div>
@@ -1677,21 +1679,21 @@
     </section>
 
     <!-- VISTA 3: SERVICIOS -->
-    <section class="view view-servicios" id="view-servicios" aria-label="Servicios para estudios de arquitectura">
+    <section class="view view-servicios" id="view-servicios" aria-label="Servicios para estudios de arquitectura" data-design-id="view-servicios" data-design-label="Fondo Servicios" data-design-role="bg">
       <div class="srv-head">
-        <h1 class="srv-headline" id="srv-headline" data-edit-path="servicios.headline" data-edit-multiline="1"></h1>
-        <p class="srv-sub" id="srv-sub" data-edit-path="servicios.sub" data-edit-multiline="1"></p>
+        <h1 class="srv-headline" id="srv-headline" data-edit-path="servicios.headline" data-edit-multiline="1" data-design-id="srv-headline" data-design-label="Mantra Servicios" data-design-role="heading"></h1>
+        <p class="srv-sub" id="srv-sub" data-edit-path="servicios.sub" data-edit-multiline="1" data-design-id="srv-sub" data-design-label="Bajada Servicios" data-design-role="muted"></p>
       </div>
 
       <div class="srv-mob-tabs" id="srv-mob-tabs" role="tablist" aria-label="Servicios"></div>
-      <div class="srv-cards-grid" id="srv-cards-grid"></div>
-      <div class="srv-process" id="srv-process"></div>
+      <div class="srv-cards-grid" id="srv-cards-grid" data-design-id="srv-cards-grid" data-design-label="Grilla Servicios" data-design-role="bg"></div>
+      <div class="srv-process" id="srv-process" data-design-id="srv-process" data-design-label="Bloque Episodios" data-design-role="bg"></div>
 
-      <div class="srv-polar-band">
+      <div class="srv-polar-band" data-design-id="srv-polar-band" data-design-label="Banda Formulario Oscuro" data-design-role="cardDark">
         <div class="srv-polar-inner">
           <div class="srv-form-box" id="srv-form-box">
             <div class="srv-form-head">
-              <h2 class="srv-form-title" id="srv-form-title" data-edit-path="servicios.form.title"></h2>
+              <h2 class="srv-form-title" id="srv-form-title" data-edit-path="servicios.form.title" data-design-id="srv-form-title" data-design-label="Título Formulario" data-design-role="signal"></h2>
               <p class="srv-form-sub" id="srv-form-sub" data-edit-path="servicios.form.sub"></p>
             </div>
             <form class="srv-form-grid" id="srv-form" novalidate>
@@ -1712,7 +1714,7 @@
                   <label class="srv-field-label" for="srv-contact">Correo o WhatsApp</label>
                   <input class="srv-input" id="srv-contact" name="contacto" type="text" placeholder="estudio@mail.com o +54 9 11..." autocomplete="email" required>
                 </div>
-                <button type="submit" class="srv-cta" id="srv-form-submit" data-lens-label="ENVIAR">Enviar consulta</button>
+                <button type="submit" class="srv-cta" id="srv-form-submit" data-lens-label="ENVIAR" data-design-id="srv-form-submit" data-design-label="Botón Enviar consulta" data-design-role="signal">Enviar consulta</button>
               </div>
               <div class="srv-form-status" id="srv-form-status" role="status" aria-live="polite"></div>
             </form>
@@ -1737,19 +1739,19 @@
     </section>
 
     <!-- VISTA 4: INFO (minimalista polar oscuro) -->
-    <section class="view view-info" id="view-info" aria-label="Información y contacto">
+    <section class="view view-info" id="view-info" aria-label="Información y contacto" data-design-id="view-info" data-design-label="Fondo Info" data-design-role="bg">
       <div class="info-grid">
-        <div class="info-portrait">
+        <div class="info-portrait" data-design-id="info-portrait" data-design-label="Foto Retrato Info" data-design-role="card">
           <img class="nor-photo" src="./assets/foto_cv.jpeg" alt="Nicolás O. Robledo">
         </div>
         <div class="info-content">
           <div class="info-top">
-            <p class="info-bio" id="info-bio-main" data-edit-path="info.bioMain" data-edit-multiline="1"></p>
-            <div class="info-work-row">
+            <p class="info-bio" id="info-bio-main" data-edit-path="info.bioMain" data-edit-multiline="1" data-design-id="info-bio-main" data-design-label="Texto Bio Info" data-design-role="heading"></p>
+            <div class="info-work-row" data-design-id="info-work-row" data-design-label="Enlace a Trabajo" data-design-role="muted">
               <span id="info-work-lead" data-edit-path="info.workLead">Podés ver casos y publicaciones en</span> <button type="button" class="info-inline-link" id="info-work-link" data-edit-path="info.workLinkLabel" data-lens-label="IR">Trabajo</button>.
             </div>
             <div class="info-srv-wrap">
-              <button type="button" class="info-srv-link" id="info-services-link" data-edit-path="info.servicesLinkLabel" data-lens-label="IR"></button>
+              <button type="button" class="info-srv-link" id="info-services-link" data-edit-path="info.servicesLinkLabel" data-lens-label="IR" data-design-id="info-services-link" data-design-label="Botón Ver servicios" data-design-role="heading"></button>
             </div>
           </div>
           <div class="info-footer">
@@ -2067,27 +2069,28 @@
             : "";
           const needVal = it.formNeed || "";
           const subHtml = it.subtitle
-            ? "<span class='srv-card-sub' data-edit-path='servicios.items." + i + ".subtitle'>" + esc(it.subtitle) + "</span>"
+            ? "<span class='srv-card-sub' data-edit-path='servicios.items." + i + ".subtitle' data-design-id='srv-card-sub-" + i + "' data-design-label='Subtítulo " + esc(it.title) + "' data-design-role='signal'>" + esc(it.subtitle) + "</span>"
             : "";
           const cls = "srv-card" + (it.featured ? " is-featured" : "") + (it.wide ? " is-wide" : "");
+          const cardRole = it.featured ? "cardDark" : "card";
           if (it.wide) {
-            return "<article class='" + cls + "' data-srv-idx='" + i + "'>" +
+            return "<article class='" + cls + "' data-srv-idx='" + i + "' data-design-id='srv-card-" + i + "' data-design-label='Tarjeta " + esc(it.title) + "' data-design-role='" + cardRole + "' data-design-reorder='1'>" +
               "<div class='srv-card-head'>" +
                 subHtml +
-                "<h2 class='srv-card-title' data-edit-path='servicios.items." + i + ".title'>" + esc(it.title) + "</h2>" +
+                "<h2 class='srv-card-title' data-edit-path='servicios.items." + i + ".title' data-design-id='srv-card-title-" + i + "' data-design-label='Título " + esc(it.title) + "' data-design-role='heading'>" + esc(it.title) + "</h2>" +
                 "<div class='srv-card-actions'>" +
                   "<button type='button' class='srv-consult-btn' data-consult-need='" + esc(needVal) + "' data-lens-label='IR'>Consultar por este →</button>" +
                   refHtml +
                 "</div>" +
               "</div>" +
-              "<p class='srv-card-desc' data-edit-path='servicios.items." + i + ".desc' data-edit-multiline='1'>" + esc(it.desc) + "</p>" +
+              "<p class='srv-card-desc' data-edit-path='servicios.items." + i + ".desc' data-edit-multiline='1' data-design-id='srv-card-desc-" + i + "' data-design-label='Texto " + esc(it.title) + "' data-design-role='text'>" + esc(it.desc) + "</p>" +
             "</article>";
           }
-          return "<article class='" + cls + "' data-srv-idx='" + i + "'>" +
+          return "<article class='" + cls + "' data-srv-idx='" + i + "' data-design-id='srv-card-" + i + "' data-design-label='Tarjeta " + esc(it.title) + "' data-design-role='" + cardRole + "' data-design-reorder='1'>" +
             "<div class='srv-card-head'>" +
               subHtml +
-              "<h2 class='srv-card-title' data-edit-path='servicios.items." + i + ".title'>" + esc(it.title) + "</h2>" +
-              "<p class='srv-card-desc' data-edit-path='servicios.items." + i + ".desc' data-edit-multiline='1'>" + esc(it.desc) + "</p>" +
+              "<h2 class='srv-card-title' data-edit-path='servicios.items." + i + ".title' data-design-id='srv-card-title-" + i + "' data-design-label='Título " + esc(it.title) + "' data-design-role='heading'>" + esc(it.title) + "</h2>" +
+              "<p class='srv-card-desc' data-edit-path='servicios.items." + i + ".desc' data-edit-multiline='1' data-design-id='srv-card-desc-" + i + "' data-design-label='Texto " + esc(it.title) + "' data-design-role='text'>" + esc(it.desc) + "</p>" +
             "</div>" +
             "<div class='srv-card-actions'>" +
               "<button type='button' class='srv-consult-btn' data-consult-need='" + esc(needVal) + "' data-lens-label='IR'>Consultar por este →</button>" +
@@ -2281,6 +2284,10 @@
           btn.className = "work-card";
           btn.setAttribute("aria-label", p.title + " — " + p.category);
           btn.setAttribute("data-lens-label", "ABRIR");
+          btn.setAttribute("data-design-id", "work-card-" + realIdx);
+          btn.setAttribute("data-design-label", "Caso " + (p.shortTitle || p.title));
+          btn.setAttribute("data-design-role", "card");
+          btn.setAttribute("data-design-reorder", "1");
           btn.innerHTML =
             "<div class='work-media'><div class='work-media-inner'>" + renderPieceMedia(p) + "</div></div>" +
             "<div class='work-meta'>" +
@@ -2580,7 +2587,17 @@
       if (window.self !== window.top) {
         let annotating = false;
         let editingText = false;
+        let designMode = false;
         let hoveredAnno = null;
+        let hoveredDesign = null;
+        let selectedDesign = null;
+
+        function rgbToHex(rgbStr) {
+          const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(String(rgbStr || ""));
+          if (!m) return "#101E18";
+          function h(n) { return Math.max(0, Math.min(255, parseInt(n, 10))).toString(16).padStart(2, "0"); }
+          return ("#" + h(m[1]) + h(m[2]) + h(m[3])).toUpperCase();
+        }
 
         function cssSelector(el) {
           if (!el || el === document.body) return "body";
@@ -2617,7 +2634,34 @@
           });
         }
 
+        function clearDesignSelection() {
+          if (selectedDesign) { selectedDesign.classList.remove("studio-design-selected"); selectedDesign = null; }
+          if (hoveredDesign) { hoveredDesign.classList.remove("studio-design-hover"); hoveredDesign = null; }
+        }
+
+        function toggleDesignMode(on) {
+          designMode = !!on;
+          body.classList.toggle("studio-designing", designMode);
+          if (!designMode) clearDesignSelection();
+        }
+
+        function rectPayload(el) {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+        }
+
         document.addEventListener("mouseover", function (e) {
+          if (designMode) {
+            const target = e.target && e.target.closest ? e.target.closest("[data-design-id]") : null;
+            if (hoveredDesign && hoveredDesign !== target) hoveredDesign.classList.remove("studio-design-hover");
+            if (target && target !== selectedDesign) {
+              hoveredDesign = target;
+              hoveredDesign.classList.add("studio-design-hover");
+            } else {
+              hoveredDesign = null;
+            }
+            return;
+          }
           if (!annotating) return;
           if (hoveredAnno && hoveredAnno !== e.target) hoveredAnno.classList.remove("studio-annotate-outline");
           hoveredAnno = e.target;
@@ -2625,6 +2669,36 @@
         });
 
         document.addEventListener("click", function (e) {
+          if (designMode) {
+            const target = e.target && e.target.closest ? e.target.closest("[data-design-id]") : null;
+            if (!target) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (hoveredDesign) { hoveredDesign.classList.remove("studio-design-hover"); hoveredDesign = null; }
+            if (selectedDesign && selectedDesign !== target) selectedDesign.classList.remove("studio-design-selected");
+            selectedDesign = target;
+            selectedDesign.classList.add("studio-design-selected");
+            const cs = window.getComputedStyle(target);
+            window.parent.postMessage({
+              type: "NOR_STUDIO_DESIGN_PICKED",
+              designId: target.dataset.designId,
+              label: target.dataset.designLabel || target.dataset.designId,
+              role: target.dataset.designRole || "text",
+              section: currentView,
+              canReorder: target.dataset.designReorder === "1",
+              rect: rectPayload(target),
+              styles: {
+                color: rgbToHex(cs.color),
+                bg: rgbToHex(cs.backgroundColor),
+                borderColor: rgbToHex(cs.borderTopColor),
+                fontSize: Math.round(parseFloat(cs.fontSize) || 16),
+                textAlign: cs.textAlign || "left",
+                marginTop: Math.round(parseFloat(cs.marginTop) || 0),
+                order: parseInt(cs.order, 10) || 0
+              }
+            }, "*");
+            return;
+          }
           if (!annotating) return;
           e.preventDefault();
           e.stopPropagation();
@@ -2637,6 +2711,14 @@
             excerpt: excerpt || ("<" + t.tagName.toLowerCase() + ">")
           }, "*");
         }, true);
+
+        function postDesignRect() {
+          if (designMode && selectedDesign) {
+            window.parent.postMessage({ type: "NOR_STUDIO_DESIGN_RECT", rect: rectPayload(selectedDesign) }, "*");
+          }
+        }
+        window.addEventListener("scroll", postDesignRect, { passive: true });
+        window.addEventListener("resize", postDesignRect, { passive: true });
 
         document.addEventListener("blur", function (e) {
           if (!editingText) return;
@@ -2664,13 +2746,19 @@
           if (!msg || typeof msg !== "object") return;
           if (msg.type === "NOR_STUDIO_TOKENS" && window.NOR_applyTokens) {
             window.NOR_applyTokens(msg.tokens);
+            postDesignRect();
           } else if (msg.type === "NOR_STUDIO_NAV" && msg.section) {
             closeVisor(false);
+            clearDesignSelection();
             setView(msg.section, false);
           } else if (msg.type === "NOR_STUDIO_ANNOTATE") {
             toggleAnnotate(msg.enabled);
           } else if (msg.type === "NOR_STUDIO_EDIT_TEXT") {
             toggleEditText(msg.enabled);
+          } else if (msg.type === "NOR_STUDIO_DESIGN_MODE") {
+            toggleDesignMode(msg.enabled);
+          } else if (msg.type === "NOR_STUDIO_CLEAR_SELECT") {
+            clearDesignSelection();
           } else if (msg.type === "NOR_STUDIO_RELOAD_DATA" && msg.data) {
             DATA = msg.data;
             PIECES = Array.isArray(DATA.pieces) ? DATA.pieces : [];
