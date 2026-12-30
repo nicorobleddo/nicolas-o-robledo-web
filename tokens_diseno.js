@@ -28,9 +28,9 @@
       band: "#F0F5F0",
       card: "#FFFFFF",
       cardAlt: "#F0EFEA",
-      cardDark: "#121211",
+      cardDark: "#101E18",
       cardDarkFg: "#FCFBFA",
-      border: "#1E3A5F",
+      border: "#DCDAD3",
       text: "#1F3D30",
       muted: "#6E6E6A",
       accent: "#2C5A46",
@@ -51,7 +51,7 @@
         cardDarkFg: "#F5EBCC",
         border: "#2E2E2B",
         text: "#F96401",
-        muted: "#D05706",
+        muted: "#E26A1B",
         accent: "#FAF9F6",
         accentFg: "#121211",
         stateBg: "#FAF9F6",
@@ -64,14 +64,14 @@
     },
     typo: {
       bodySize: 16,
-      radius: 7
+      radius: 0
     },
     audio: {
       volume: 0.85
     },
     motion: {
-      speed: 0.6,
-      dockZoom: 1.54
+      speed: 1.05,
+      dockZoom: 1.12
     }
   };
 
@@ -141,7 +141,7 @@
     const radius = Math.max(0, Math.min(16, Number(typo.radius) || 0));
     const contrast = Math.max(0.95, Math.min(1.28, Number(photo.contrast) || 1.06));
     const speed = Math.max(0.6, Math.min(1.6, Number(motion.speed) || 1.0));
-    const dockZoom = Math.max(1.15, Math.min(1.55, Number(motion.dockZoom) || 1.38));
+    const dockZoom = Math.max(1.04, Math.min(1.25, Number(motion.dockZoom) || 1.10));
 
     const lines = [];
     lines.push(":root {");
