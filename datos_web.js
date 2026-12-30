@@ -131,7 +131,7 @@
         ],
         submitLabel: "Enviar consulta",
         fallbackLabel: "O escribir directo por correo",
-        endpoint: "https://formsubmit.co/ajax/robledonicolaass@gmail.com"
+        endpoint: "https://formsubmit.co/ajax/6ed4d785f628c8410e6e384640142a9b"
       },
       infoBridgeLabel: "Quién está detrás →"
     },
