@@ -2322,20 +2322,30 @@
 
         submitBtn.disabled = true;
         submitBtn.textContent = "Enviando...";
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
         try {
+          const fd = new FormData();
+          fd.append("nombre_estudio", nameVal);
+          fd.append("contacto", contactVal);
+          fd.append("busqueda", selectedNeed);
+          fd.append("obras_sin_comunicar", selectedCount);
+          fd.append("_subject", "Nueva consulta web — " + nameVal);
+          fd.append("_template", "table");
+          fd.append("_captcha", "false");
           const res = await fetch(form.endpoint || ("https://formsubmit.co/ajax/" + email), {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              nombre_estudio: nameVal,
-              contacto: contactVal,
-              busqueda: selectedNeed,
-              obras_sin_comunicar: selectedCount,
-              _subject: "Nueva consulta web — " + nameVal,
-              _template: "table"
-            })
+            headers: { "Accept": "application/json" },
+            body: fd,
+            signal: controller ? controller.signal : undefined
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          let json = null;
+          try { json = await res.json(); } catch (e) {}
+          const ok = res.ok && json && (json.success === true || json.success === "true");
+          if (!ok) {
+            const msg = (json && json.message) ? json.message : ("HTTP " + res.status);
+            throw new Error(msg);
+          }
           window.AudioEngine.click();
           statusEl.textContent = "Consulta recibida. Te escribo personalmente en menos de 48 h para coordinar una charla.";
           statusEl.classList.add("is-visible");
@@ -2345,6 +2355,7 @@
           statusEl.innerHTML = "No se pudo enviar automáticamente. <a href='" + esc(mailtoHref) + "'>Abrí el resumen directo en tu correo</a>.";
           statusEl.classList.add("is-visible");
         } finally {
+          if (timeoutId) clearTimeout(timeoutId);
           submitBtn.disabled = false;
           submitBtn.textContent = form.submitLabel || "Enviar consulta";
         }
