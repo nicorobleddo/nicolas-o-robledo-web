@@ -1,14 +1,13 @@
 /* ==========================================================================
-   audio-engine.js — Motor sintético offline (Web Audio API, sin MP3 externos)
-   Impulsos sobrios de 18–60 ms filtrados por debajo de 2.2 kHz.
-   Apagado por defecto hasta que el usuario activa "Audio: On".
+   audio-engine.js — Motor micro-foley offline (Web Audio API, sin MP3)
+   Transientes amortiguados (< 56 ms, filtro lowpass <= 950 Hz).
+   Silencioso por defecto y mudo al pasear el mouse (solo clics intencionales).
    ========================================================================== */
 (function () {
   "use strict";
 
   let ctx = null;
   let enabled = false;
-  let lastHoverAt = 0;
   let volume = 0.7;
 
   function ensureContext() {
@@ -23,29 +22,30 @@
     }
   }
 
-  function playTone(freqStart, freqEnd, durationMs, gainPeak, type) {
+  function playFoley(freqStart, freqEnd, durationMs, gainPeak, type, cutoffHz) {
     if (!enabled) return;
     const ac = ensureContext();
     if (!ac) return;
     try {
       if (ac.state === "suspended") ac.resume().catch(function () {});
       const now = ac.currentTime;
-      const dur = Math.max(0.018, Math.min(0.065, durationMs / 1000));
+      const dur = Math.max(0.016, Math.min(0.06, durationMs / 1000));
 
       const osc = ac.createOscillator();
       const filter = ac.createBiquadFilter();
       const gain = ac.createGain();
 
-      osc.type = type || "triangle";
-      osc.frequency.setValueAtTime(Math.min(2000, freqStart), now);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(60, Math.min(2000, freqEnd)), now + dur);
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(Math.min(900, freqStart), now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(55, Math.min(900, freqEnd)), now + dur);
 
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(2150, now);
-      filter.Q.setValueAtTime(0.8, now);
+      filter.frequency.setValueAtTime(Math.min(950, cutoffHz || 780), now);
+      filter.Q.setValueAtTime(0.65, now);
 
+      const safeVol = Math.max(0.05, Math.min(1.4, volume));
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(gainPeak * Math.max(0.05, Math.min(1.5, volume)), now + 0.005);
+      gain.gain.linearRampToValueAtTime(gainPeak * safeVol, now + 0.003);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
       osc.connect(filter);
@@ -53,7 +53,7 @@
       gain.connect(ac.destination);
 
       osc.start(now);
-      osc.stop(now + dur + 0.005);
+      osc.stop(now + dur + 0.008);
     } catch (e) {}
   }
 
@@ -69,7 +69,7 @@
       enabled = !!val;
       if (enabled) {
         ensureContext();
-        playTone(420, 560, 42, 0.035, "sine");
+        playFoley(220, 150, 26, 0.016, "sine", 720);
       }
       return enabled;
     },
@@ -77,19 +77,25 @@
       return window.AudioEngine.setEnabled(!enabled);
     },
     hover: function () {
-      const t = performance.now();
-      if (t - lastHoverAt < 55) return;
-      lastHoverAt = t;
-      playTone(320, 260, 20, 0.016, "triangle");
+      // Silencioso intencionalmente: cero ruido al pasear el mouse.
     },
-    click: function () {
-      playTone(540, 280, 34, 0.038, "triangle");
+    tab: function () {
+      playFoley(240, 130, 22, 0.015, "triangle", 760);
     },
     flip: function () {
-      playTone(210, 440, 56, 0.028, "sine");
+      playFoley(240, 130, 22, 0.014, "triangle", 740);
+    },
+    click: function () {
+      playFoley(310, 140, 28, 0.018, "triangle", 860);
+    },
+    open: function () {
+      playFoley(310, 140, 28, 0.018, "triangle", 860);
+    },
+    polar: function () {
+      playFoley(135, 88, 55, 0.020, "sine", 420);
     },
     close: function () {
-      playTone(380, 190, 46, 0.028, "sine");
+      playFoley(220, 110, 30, 0.014, "sine", 620);
     }
   };
 })();
