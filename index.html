@@ -450,41 +450,42 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px 24px;
-    }
-    .qp-stat {
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--t3-signal);
+      gap: 12px 18px;
     }
     .qp-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px 18px;
+      gap: 12px 14px;
     }
     .qp-cta {
       font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--t3-heading);
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--t3-signal);
       border-bottom: 2px solid var(--t3-signal);
       padding-bottom: 2px;
       transition: opacity calc(0.18s * var(--motion-scale, 1)) var(--ease-out);
     }
-    .qp-cta:hover { opacity: 0.68; }
+    .qp-cta:hover { opacity: 0.72; }
     .qp-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--t3-heading);
+      border-radius: var(--t3-radius, 0px);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--t3-muted);
-      padding: 2px 4px;
-      transition: color calc(0.18s * var(--motion-scale, 1)) var(--ease-out);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--t3-heading);
+      transition: border-color calc(0.18s * var(--motion-scale, 1)) var(--ease-out),
+                  color calc(0.18s * var(--motion-scale, 1)) var(--ease-out);
     }
-    .qp-close-btn:hover { color: var(--t3-heading); }
+    .qp-close-btn:hover { border-color: var(--t3-signal); color: var(--t3-signal); }
 
     /* Pie limpio debajo de la tira de láminas (solo "Ver todo →" alineado a la izquierda) */
     .dock-footer {
@@ -1591,10 +1592,9 @@
               <div class="qp-body" id="qp-body" role="tabpanel">
                 <p class="qp-text" id="qp-text" data-design-id="qp-text" data-design-label="Texto En 30 segundos" data-design-role="text"></p>
                 <div class="qp-foot-row">
-                  <span class="qp-stat" id="qp-stat" data-edit-path="quickPitch.anchorStat" data-design-id="qp-stat" data-design-label="Cifra +7 medios" data-design-role="signal">+7 medios · 31 obras</span>
                   <div class="qp-actions">
-                    <button type="button" class="qp-cta" id="qp-cta" data-lens-label="ABRIR" data-design-id="qp-cta" data-design-label="Botón acción Inicio" data-design-role="heading"></button>
-                    <button type="button" class="qp-close-btn" id="qp-close" aria-label="Cerrar resumen">Cerrar &times;</button>
+                    <button type="button" class="qp-cta" id="qp-cta" data-lens-label="ABRIR" data-design-id="qp-cta" data-design-label="Botón acción Inicio" data-design-role="signal"></button>
+                    <button type="button" class="qp-close-btn" id="qp-close" aria-label="Cerrar resumen" title="Cerrar">&times;</button>
                   </div>
                 </div>
               </div>
@@ -1887,7 +1887,6 @@
         activePitchIdx = (typeof idx === "number" && idx >= 0 && idx < tabs.length) ? idx : -1;
 
         document.getElementById("qp-label").textContent = qp.label || "En 30 segundos";
-        document.getElementById("qp-stat").textContent = qp.anchorStat || "+7 medios · 31 obras";
         const dwl = document.getElementById("dock-work-link");
         if (dwl) dwl.textContent = qp.workLinkLabel || "Ver todo mi trabajo →";
 
