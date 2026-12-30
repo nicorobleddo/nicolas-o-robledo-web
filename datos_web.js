@@ -25,7 +25,6 @@
 
     quickPitch: {
       label: "En 30 segundos",
-      anchorStat: "+7 medios · 31 obras",
       workLinkLabel: "Ver todo →",
       tabs: [
         {
